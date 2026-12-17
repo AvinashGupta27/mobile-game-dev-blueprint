@@ -49,7 +49,7 @@ Solo indie developers, students, hobby teams, and small studios planning a mobil
 | What are the security and privacy limits? | [Security, privacy and IP](examples/samurai-five-realms/07-security-privacy-and-ip.md) |
 | What must pass before calling a feature complete? | [QA and release checklist](examples/samurai-five-realms/08-qa-testing-and-release.md) |
 
-For a new project, begin with [Getting Started](docs/getting-started.md), then copy and adapt the [templates](templates/). Maintainers can use the [GitHub settings guide](docs/github-settings.md) and [community growth plan](docs/community-growth.md).
+For a new project, begin with [Getting Started](docs/getting-started.md), then copy and adapt the [templates](templates/). For engineering detail, see the [implementation architecture](docs/implementation-architecture.md), [prototype audit](docs/prototype-audit-2026-12-17.md), [performance budget](docs/performance-budget.md), and [asset pipeline](docs/asset-pipeline.md). Maintainers can use the [GitHub settings guide](docs/github-settings.md) and [community growth plan](docs/community-growth.md).
 
 ## Core principles
 
@@ -98,7 +98,7 @@ See the [example project status and open decisions](docs/project-status.md) for 
 
 ## Run the starter prototype
 
-The `prototype/` directory is a small, self-contained Godot project. Open that folder in Godot 4.8 stable and press Run. The prototype uses built-in meshes and GDScript; no paid add-ons or third-party asset packs are required. It demonstrates movement, camera control, touch input, basic guard AI, a simple attack/health loop, stealth, dodge, and a shrine objective. See [prototype instructions](prototype/README.md) for controls, scope, and known limitations.
+The `prototype/` directory is a small, self-contained Godot project. Open that folder in Godot 4.8 stable and press Run. It uses built-in meshes, GDScript and local JSON content; no paid add-ons or third-party asset packs are required. It includes third-person movement, mouse/touch camera control, responsive touch buttons, a guard FOV and raycast-LOS state machine, attack wind-up/cooldown, player death/input lock, respawn protection, fall recovery, tree/torii collision and a data-driven shrine checkpoint. See [prototype instructions](prototype/README.md) and the [audit remediation record](docs/prototype-audit-2026-12-17.md).
 
 ## What is not included
 
@@ -108,7 +108,7 @@ The `prototype/` directory is a small, self-contained Godot project. Open that f
 - Verified frame-rate, memory, battery, thermal, or crash-rate measurements on Android devices.
 - Rights-cleared commercial game assets, music, animations, or logos.
 
-These are future implementation and validation tasks. They must not be inferred from the planning documents.
+These are future implementation and validation tasks. There is currently **no Android APK**, no physical-device benchmark, no local save/load, no production animation/combat system, and no store release. CI proves headless project import and selected logic paths only; it does not prove mobile readiness.
 
 ## Contributing
 

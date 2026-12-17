@@ -17,9 +17,18 @@ var objective_position: Vector3 = Vector3(7.0, 0.0, -9.0)
 var objective_complete: bool = false
 var checkpoint_position: Vector3 = PLAYER_SPAWN
 var _respawn_sequence: int = 0
+var _mission_config: Dictionary = {}
 
 func _ready() -> void:
 	InputSetup.configure()
+	_mission_config = ContentCatalog.load_dictionary("res://data/missions/cedar_shrine_clue.json")
+	if not _mission_config.is_empty():
+		var world_data: Dictionary = _mission_config.get("world_position", {})
+		objective_position = Vector3(
+			float(world_data.get("x", objective_position.x)),
+			float(world_data.get("y", objective_position.y)),
+			float(world_data.get("z", objective_position.z))
+		)
 	WorldBuilder.build(self)
 	_spawn_player()
 	_spawn_guard()
@@ -60,6 +69,9 @@ func _spawn_player() -> void:
 
 func _spawn_guard() -> void:
 	guard = GUARD_SCENE.instantiate() as GuardAI
+	var guard_config := ContentCatalog.load_dictionary("res://data/enemies/cedar_guard.json")
+	if not guard_config.is_empty():
+		guard.apply_config(guard_config)
 	guard.position = Vector3(-3.0, 0.05, -3.5)
 	guard.player_spotted.connect(_on_guard_spotted)
 	guard.attack_windup_started.connect(_on_guard_attack_windup)
@@ -85,7 +97,7 @@ func _build_objective() -> void:
 	add_child(beacon)
 
 	var label := Label3D.new()
-	label.text = "SHRINE CLUE"
+	label.text = str(_mission_config.get("title", "SHRINE CLUE")).to_upper()
 	label.position = objective_position + Vector3(0.0, 1.7, 0.0)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 32
@@ -166,12 +178,19 @@ func _on_player_interact() -> void:
 		_set_status("Shrine clue recorded. This prototype objective is complete.")
 		return
 	var distance := player.global_position.distance_to(objective_position)
-	if distance > 2.9:
+	var interaction_range := float(_mission_config.get("interaction_range", 2.9))
+	if distance > interaction_range:
 		_set_status("Follow the path to the glowing shrine clue.")
 		return
 	objective_complete = true
-	checkpoint_position = objective_position + Vector3(0.0, 0.05, 2.5)
-	_set_status("Objective complete: shrine clue recorded. Checkpoint updated.")
+	var checkpoint_data: Dictionary = _mission_config.get("checkpoint_offset", {"x": 0.0, "y": 0.05, "z": 2.5})
+	var checkpoint_offset := Vector3(
+		float(checkpoint_data.get("x", 0.0)),
+		float(checkpoint_data.get("y", 0.05)),
+		float(checkpoint_data.get("z", 2.5))
+	)
+	checkpoint_position = objective_position + checkpoint_offset
+	_set_status(str(_mission_config.get("completion_message", "Objective complete. Checkpoint updated.")))
 	_update_hud()
 
 func _on_guard_spotted() -> void:

@@ -1,0 +1,15 @@
+{
+  "id": "sample.recovery_charm",
+  "schema_version": 1,
+  "display_name": "Recovery Charm",
+  "description": "A sample item definition for future inventory work.",
+  "item_type": "consumable",
+  "stack_limit": 1,
+  "effects": [
+    {
+      "type": "restore_health",
+      "amount": 1
+    }
+  ],
+  "implementation_status": "documentation_example_only"
+}

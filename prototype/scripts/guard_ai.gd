@@ -36,6 +36,21 @@ func _ready() -> void:
 	_gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 	add_to_group("enemies")
 
+func apply_config(data: Dictionary) -> void:
+	if data.is_empty():
+		return
+	health = maxi(1, int(data.get("health", health)))
+	patrol_speed = maxf(0.05, float(data.get("patrol_speed", patrol_speed)))
+	chase_speed = maxf(0.05, float(data.get("chase_speed", chase_speed)))
+	patrol_distance = maxf(0.5, float(data.get("patrol_distance", patrol_distance)))
+	detection_range = maxf(0.5, float(data.get("detection_range", detection_range)))
+	vision_fov_degrees = clampf(float(data.get("vision_fov_degrees", vision_fov_degrees)), 30.0, 180.0)
+	attack_range = maxf(0.5, float(data.get("attack_range", attack_range)))
+	attack_facing_dot = clampf(float(data.get("attack_facing_dot", attack_facing_dot)), -1.0, 1.0)
+	attack_windup = maxf(0.05, float(data.get("attack_windup", attack_windup)))
+	attack_cooldown = maxf(0.1, float(data.get("attack_cooldown", attack_cooldown)))
+	investigate_duration = maxf(0.1, float(data.get("investigate_duration", investigate_duration)))
+
 func _physics_process(delta: float) -> void:
 	if _is_defeated:
 		return

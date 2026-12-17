@@ -1,0 +1,17 @@
+{
+  "id": "cedar_valley.shrine_clue",
+  "schema_version": 1,
+  "title": "Find the Shrine Clue",
+  "world_position": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": -9.0
+  },
+  "interaction_range": 2.9,
+  "checkpoint_offset": {
+    "x": 0.0,
+    "y": 0.05,
+    "z": 2.5
+  },
+  "completion_message": "Objective complete: shrine clue recorded. Checkpoint updated."
+}

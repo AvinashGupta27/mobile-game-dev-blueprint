@@ -24,3 +24,17 @@ The source documentation pack recorded the following official references as chec
 3. Distinguish documented requirements from project choices and performance hypotheses.
 4. Preserve third-party license text and exact attribution requirements. Never infer a license from a download button or search-result image.
 5. For an implemented feature, record the actual version, device, steps, logs, and outcome.
+
+
+## Additional compliance references (reviewed 17 December 2026)
+
+| Subject | Official source | Note |
+|---|---|---|
+| India DPDP Rules 2025 and notices | https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa | Review commencement notifications and amendments; do not assume every provision commenced together. |
+| EU GDPR text | https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/ | Primary legislative text. Check national child-consent ages and current regulator guidance. |
+| EU child data guidance | https://www.edpb.europa.eu/topics/key-gdpr-concepts/children_en | EDPB resources and guidance for child personal data. |
+| UK Children's Code | https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/introduction-to-the-childrens-code | ICO guidance includes online services and games likely to be accessed by children. |
+| US COPPA Rule | https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa | Re-check the current rule and the 2025 amendments before designing child-directed features. |
+| Google Play policy centre | https://support.google.com/googleplay/android-developer/topic/9858052 | Check current target audience, Data safety, ads, billing and user-data policies. |
+
+These links are issue-spotting starting points only. Obtain qualified legal review for the target markets and the actual feature/data design.

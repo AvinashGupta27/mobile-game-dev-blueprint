@@ -20,7 +20,8 @@ func _run_smoke_test() -> void:
 		"res://scripts/input_setup.gd",
 		"res://scripts/touch_controls.gd",
 		"res://scripts/touch_overlay.gd",
-		"res://scripts/world_builder.gd"
+		"res://scripts/world_builder.gd",
+		"res://scripts/content_catalog.gd"
 	]
 	for script_path in gameplay_scripts:
 		var script_resource := ResourceLoader.load(script_path) as Script
@@ -35,6 +36,14 @@ func _run_smoke_test() -> void:
 	await physics_frame
 
 	var main_controller := instance as Node3D
+	var guard_data := ContentCatalog.load_dictionary("res://data/enemies/cedar_guard.json")
+	if not ContentCatalog.has_required_keys(guard_data, ["id", "health", "vision_fov_degrees"]):
+		_fail("guard JSON data did not load with its required keys.")
+		return
+	var mission_data := ContentCatalog.load_dictionary("res://data/missions/cedar_shrine_clue.json")
+	if not ContentCatalog.has_required_keys(mission_data, ["id", "world_position", "interaction_range", "checkpoint_offset"]):
+		_fail("mission JSON data did not load with its required keys.")
+		return
 	var player := root.find_child("Player", true, false) as PlayerController
 	if player == null:
 		_fail("PlayerController node was not created.")
@@ -47,8 +56,8 @@ func _run_smoke_test() -> void:
 	if guard == null:
 		_fail("GuardAI node was not created.")
 		return
-	if guard.health != 3:
-		_fail("guard health did not initialize to three.")
+	if guard.health != 3 or not is_equal_approx(guard.vision_fov_degrees, float(guard_data.get("vision_fov_degrees", 110.0))):
+		_fail("guard JSON configuration was not applied.")
 		return
 
 	if root.find_child("ShrineObjectiveBeacon", true, false) == null:
@@ -105,6 +114,10 @@ func _run_smoke_test() -> void:
 		return
 
 	var objective_position: Vector3 = main_controller.get("objective_position")
+	var configured_world_position: Dictionary = mission_data.get("world_position", {})
+	if not is_equal_approx(objective_position.x, float(configured_world_position.get("x", 7.0))):
+		_fail("mission JSON world position was not applied.")
+		return
 	player.global_position = objective_position
 	main_controller.call("_on_player_interact")
 	if not bool(main_controller.get("objective_complete")):
@@ -154,5 +167,14 @@ func _run_smoke_test() -> void:
 		return
 	blocker.queue_free()
 
-	print("Smoke test passed: scripts parse; world collisions; camera pitch; attack cooldown; death/input lock; respawn immunity; shrine checkpoint; fall recovery; guard return; and raycast line of sight.")
+	guard.global_position = player.global_position + Vector3(0.0, 0.0, -1.0)
+	player.look_at(guard.global_position, Vector3.UP)
+	main_controller.call("_on_player_attack")
+	main_controller.call("_on_player_attack")
+	main_controller.call("_on_player_attack")
+	if main_controller.get("guard") != null:
+		_fail("three valid attacks did not defeat the guard.")
+		return
+
+	print("Smoke test passed: scripts parse; content data; world collisions; camera pitch; attack cooldown; death/input lock; respawn immunity; shrine checkpoint; fall recovery; guard return; raycast line of sight; and guard defeat.")
 	quit(0)

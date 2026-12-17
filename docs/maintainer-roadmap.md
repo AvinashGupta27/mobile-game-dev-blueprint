@@ -13,6 +13,11 @@ This roadmap is designed to earn trust and repeat use. It does not promise a num
 - [x] Add a dependency-free Markdown path / anchor validator and GitHub Actions workflow.
 - [x] Add repository settings and publishing checklists.
 - [x] Add a community growth plan focused on useful content and real adoption.
+- [x] Publish the source-level prototype audit and a single feature-status ledger.
+- [x] Fix fall recovery, player death lock, guard return-to-home, camera pitch, tree/torii collision, and guard raycast visibility.
+- [x] Extract world construction from GameRoot and add JSON-driven guard/mission tuning.
+- [x] Add performance-budget, asset-pipeline, implementation-architecture and regional compliance worksheets.
+- [x] Add benchmark, filled feature-spec, bug-report and example asset-license templates.
 - [ ] Add repository topics and enable Discussions in GitHub Settings (manual administrator action still required).
 
 ## Stage 1 — Prove the first technical decision

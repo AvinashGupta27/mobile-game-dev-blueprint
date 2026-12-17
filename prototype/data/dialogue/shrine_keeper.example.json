@@ -1,0 +1,18 @@
+{
+  "id": "sample.shrine_keeper_intro",
+  "schema_version": 1,
+  "speaker_id": "shrine_keeper",
+  "lines": [
+    {
+      "line_id": "greeting",
+      "text": "The valley remembers every footstep. Look carefully near the old shrine.",
+      "next_line_id": "warning"
+    },
+    {
+      "line_id": "warning",
+      "text": "A guard patrols the cedar path. You may avoid it or face it.",
+      "next_line_id": null
+    }
+  ],
+  "implementation_status": "documentation_example_only"
+}

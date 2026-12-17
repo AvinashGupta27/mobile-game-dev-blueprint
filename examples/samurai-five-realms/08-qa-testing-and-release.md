@@ -106,3 +106,22 @@ Google Play account setup and one-time registration fee.
 [S10] AdMob rewarded ads guide - https://developers.google.com/admob/android/rewarded
 
 Rewarded ad implementation and test-ad requirements.
+
+
+## 7. Starter prototype regression coverage (17 December 2026)
+
+The current Godot headless smoke test now checks:
+- Gameplay script parsing and main scene initialization.
+- Runtime guard/mission JSON loading and application.
+- Presence of tree and torii collision bodies.
+- Camera pitch ownership (no duplicate child rotation).
+- Player attack cooldown.
+- Player death state, input lock and rejection of further damage/actions.
+- Respawn restoration and temporary invulnerability.
+- Shrine objective completion and checkpoint update.
+- Out-of-bounds recovery to the current checkpoint.
+- Guard return steering toward the original X/Z home position.
+- Raycast line-of-sight with and without an intervening collision obstacle.
+- Three-hit guard defeat.
+
+These tests are headless logic checks. They do not simulate interactive movement, every world edge, touch gestures, visual timing, FPS, memory, battery, thermal behaviour or an Android export. See the detailed prototype audit in the docs directory.

@@ -1,63 +1,76 @@
-# Project status and validation ledger
+# Project status — single source of truth
 
-**Baseline date:** 16 December 2026 (source document set)  
-**Repository edition:** 0.2.0 documentation + starter prototype, assembled 17 December 2026  
-**Status:** documentation plus a small Godot proof-of-fit scaffold; Android device validation remains pending
+**Last updated:** 17 December 2026  
+**Current repository baseline:** documentation + Godot 4.8 starter prototype  
+**Android package:** **No APK or AAB has been built or published.**
 
-## Confirmed from the source pack
+Use this table as the authoritative status source. Other documents should link here instead of maintaining separate completion claims.
 
-- The concept is an Android-first, third-person, single-player samurai action-adventure.
-- The intended core loop combines exploration, stealth, melee combat, environmental clues, and optional discoveries.
-- The first region is Cedar Valley; the source pack estimates an initial block-out around 200 m × 200 m, subject to performance and layout testing.
-- The starter prototype is pinned to Godot 4.8 stable, Mobile renderer, and GDScript. This validates project import and scene construction in CI, not Android device performance.
-- The MVP excludes real-time multiplayer, shared-world simulation, cloud services, ads, purchases, and always-online play.
-- The roadmap requires a proof-of-fit scene, a real Android device test, backups, and acceptance gates before expansion.
+## Feature status matrix
 
-## Not yet demonstrated
+| Feature / system | Planned | Implemented in source | Automated CI coverage | Desktop interactive | Android device verified |
+|---|---|---|---|---|---|
+| Third-person movement | Yes | Yes | Script parse only; no simulated movement test | Not run | No |
+| Camera yaw and pitch | Yes | Yes | Single-source pitch ownership checked | Not run | No |
+| Keyboard input map | Yes | Yes | Required actions checked | Not run | No |
+| Touch joystick, camera and buttons | Yes | Yes | Script parse only; no touch simulation | Not run | No |
+| Responsive touch sizing / safe-area margins | Yes | Yes | Script parse only | Not run | No |
+| Player health / death input lock | Yes | Yes | Death, velocity reset, action rejection checked | Not run | No |
+| Dodge / temporary invulnerability | Yes | Yes | Respawn immunity checked; dodge timing not simulated | Not run | No |
+| Player attack cooldown | Yes | Yes | Immediate repeated request rejected | Not run | No |
+| Guard patrol / investigate / chase / return | Yes | Yes | Return vector checked; full state transitions not simulated over time | Not run | No |
+| Guard FOV / raycast line-of-sight | Yes | Yes | Clear and blocked ray paths checked | Not run | No |
+| Guard attack wind-up / facing / cooldown | Yes | Basic implementation | Script parse only; attack timing not simulated | Not run | No |
+| Tree trunk / torii collision shapes | Yes | Yes | Obstacle presence checked; ray occlusion tested | Not run | No |
+| Physical player collision with environment | Yes | Collision shapes are present | Not yet tested as moving-body collision | Not run | No |
+| Out-of-bounds player recovery | Yes | Yes | Player returns to latest runtime checkpoint | Not run | No |
+| Shrine objective / checkpoint update | Yes | One data-driven objective | JSON load, objective completion and checkpoint update checked | Not run | No |
+| Guard / mission configuration | Yes | JSON loaded at runtime | Python schema check + Godot load/config checks | Not run | No |
+| Item definition | Future | Example JSON only | Schema/required fields checked | N/A | No |
+| Dialogue definition | Future | Example JSON only | Schema/required fields checked | N/A | No |
+| Local save / load / migration | Yes | No | No | Not run | No |
+| Settings / accessibility menu | Yes | No | No | Not run | No |
+| General mission framework | Yes | No; one objective only | No | Not run | No |
+| Optional secret / reward | Yes | No | No | Not run | No |
+| Animation system | Yes | No | No | Not run | No |
+| Audio bus / event system | Yes | No | No | Not run | No |
+| Navigation mesh / pathfinding | Future | No; guard steers directly | No | Not run | No |
+| Android export / APK / AAB | Yes | No export preset or build artifact | No | Not run | No |
+| FPS / memory / battery / thermal | Yes | No measurements | No | Not run | No |
+| Multiplayer / backend / accounts | Not in MVP | No | No | N/A | No |
+| Ads / billing / analytics | Deferred | No | No | N/A | No |
 
-| Claim or feature | Evidence status | Required proof before claiming it works |
-|---|---|---|
-| Godot project import / gameplay-script parsing / scene initialization | CI checks added for Godot 4.8 | Keep the GitHub Actions import and smoke test passing; then open in the desktop editor |
-| Android export | Not run | Export, install, and launch on a real Android phone |
-| Third-person controls | Implemented in prototype source; not manually validated on hardware | Test movement, camera, touchscreen input, and screen ratios on actual devices |
-| Enemy patrol / detection | Implemented as a simple prototype state behaviour; CI validates script parsing and scene setup, not moment-to-moment behaviour | Test detection, patrol transitions, and chase behaviour during actual play |
-| Combat / stealth | Basic guard encounter, player health, dodge, stealth toggle, and respawn implemented in source; no animation system | Manually test timing, hit feedback, stealth readability, and recovery |
-| Save / load | Design only | Restart, force-close, old-schema, low-storage and corruption tests |
-| 30 FPS mobile baseline | Initial hypothesis | Sustained representative gameplay profiling on a named device, with test conditions |
-| 60 FPS on high-tier devices | Optional hypothesis | Sustained thermal and frame-pacing tests across target devices |
-| 100,000 concurrent players | Not a project capability claim | Backend architecture, measured request profiles, cost model, load and recovery tests; current MVP has no shared-world server simulation |
-| Security / anti-tamper | Design guidance only | Threat model, implementation review, and tested server-side validation for any future online entitlements |
+## What CI currently proves
 
-## Important interpretation rules
+The GitHub Actions workflows validate:
 
-- The 200 m × 200 m region size is a block-out estimate, not an engine or performance guarantee.
-- The Android 30 FPS target and optional 60 FPS tier are hypotheses, not benchmark results.
-- The five-realm concept is a long-term creative direction, not a launch commitment.
-- The revenue arithmetic and proposed INR price bands in the monetization document are illustrations / hypotheses, not forecasts or validated market research.
-- Any store fees, engine eligibility thresholds, free cloud quotas, SDK versions, and ad policies must be checked again at the time of use.
-- No document in this repository proves that the laptop can run the finished game safely. The hardware policy is conservative project guidance, not a manufacturer guarantee.
+- Local Markdown file links and GitHub heading anchors.
+- Literal Godot `res://` resource references found in scripts, scenes and project settings.
+- JSON structure and selected required fields for guard, shrine mission, item example and dialogue example.
+- Godot 4.8 headless project import.
+- Parsing / instantiability of gameplay scripts.
+- Selected deterministic logic paths: attack cooldown, death/input lock, respawn protection, shrine checkpoint, out-of-bounds recovery, guard return vector, raycast line-of-sight with/without an obstacle, and the three-hit guard defeat path.
+- SHA-512 verification of the downloaded Godot release archive against the official release checksum file.
 
-## Personal-data sanitization
+These are automated source/project checks. They do **not** simulate interactive movement, touchscreen gestures, visual quality, animation, physical collision feel, sustained FPS, memory usage, battery drain, temperature, or an Android export.
 
-The public Markdown edition intentionally generalizes or removes exact laptop model identifiers, CPU/GPU model identifiers, partition capacities, and personal storage paths present in the working pack. Use your own local values privately when following the policy.
+## What is deliberately not claimed
 
-## Source lineage
+- There is no Android APK/AAB in this repository.
+- No physical Android phone has been used for input, compatibility, performance, thermal or battery testing.
+- No finished open world, save/load, settings, inventory, general quest system, navigation mesh, animation, audio, ads, backend, billing, accounts or multiplayer exists.
+- Godot Mobile renderer is a pinned starter choice, not a guarantee that the finished game will run on any particular device.
+- Numeric performance values in the performance budget are hypotheses until measured under a repeatable test procedure.
+- The audit is a source-level review; it is not an independent product certification.
 
-This edition is derived from the supplied documentation archive: nine editable DOCX planning documents, nine individual PDFs, one 22-page combined handbook, official-reference notes, and reusable templates. The repository keeps the nine planning documents as Markdown for discoverability and editing; duplicate DOCX/PDF copies are not included in this public edition.
+## Immediate next milestones
 
-## Prototype implementation status
+1. Open and play the repaired prototype in the Godot 4.8 desktop editor.
+2. Implement versioned local save/load with atomic writes, previous-save backup, corruption handling and migration.
+3. Implement settings (camera, audio, graphics, UI scaling and input options).
+4. Add a reusable mission/objective framework and one optional secret.
+5. Add a basic animation and sound-event pass.
+6. Prepare Android export only after desktop behaviour is reviewed; build a debug APK and test on at least two physical Android devices.
+7. Record a reproducible benchmark report before publishing mobile performance claims.
 
-| Feature | Status | Evidence / limitation |
-|---|---|---|
-| Primitive Cedar Valley scene | Implemented in source | Procedural built-in meshes; no imported environment assets |
-| Third-person player movement | Implemented in source | Keyboard and virtual joystick code; needs hands-on input tuning |
-| Stealth / dodge | Implemented in source | Slower stealth movement and reduced guard detection range; timed dodge window |
-| Camera control | Implemented in source | Right mouse drag and right-side touch drag |
-| Guard patrol / detection / chase | Implemented in source | One simple CharacterBody3D state behaviour; no NavigationAgent |
-| Short-range guard combat / player health | Implemented in source | Three-hit guard, player health, dodge window, and respawn; no animation system |
-| Shrine clue objective | Implemented in source | Proximity interaction with HUD feedback |
-| Headless scene smoke test | Added | CI checks gameplay-script parsing, scene/player/guard/objective initialization, input actions, damage/respawn, shrine interaction, and guard defeat |
-| Android export / device performance | Not verified | Must be tested on a physical Android phone |
-| Save / load, inventory, quests, settings, audio | Not implemented | Later milestones |
-
-The CI smoke test is not a substitute for real-device acceptance testing.
+See [the detailed prototype audit](prototype-audit-2026-12-17.md), [implementation architecture](implementation-architecture.md), and [maintainer roadmap](maintainer-roadmap.md).

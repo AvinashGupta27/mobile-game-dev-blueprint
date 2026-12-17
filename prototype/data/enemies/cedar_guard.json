@@ -1,0 +1,16 @@
+{
+  "id": "cedar_valley.guard.basic",
+  "schema_version": 1,
+  "display_name": "Cedar Valley Guard",
+  "health": 3,
+  "patrol_speed": 1.1,
+  "chase_speed": 2.4,
+  "patrol_distance": 3.5,
+  "detection_range": 8.0,
+  "vision_fov_degrees": 110.0,
+  "attack_range": 1.55,
+  "attack_facing_dot": 0.5,
+  "attack_windup": 0.38,
+  "attack_cooldown": 1.25,
+  "investigate_duration": 2.8
+}
