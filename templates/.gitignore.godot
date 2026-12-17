@@ -1,0 +1,20 @@
+# Godot generated cache
+.godot/
+.import/
+
+# Exported / generated output
+exports/
+builds/
+*.apk
+*.aab
+*.pck
+
+# Temporary / local-only files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor / OS files
+.vscode/
+.idea/

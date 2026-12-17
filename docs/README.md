@@ -1,5 +1,13 @@
 # Documentation
 
-The primary reference is [SAMURAI: FIVE REALMS — Project Blueprint](SAMURAI_FIVE_REALMS_BLUEPRINT.md). It consolidates the source planning baseline into nine chapters: charter, design, architecture, AI workflow, hardware safety, tools/licensing, monetization, security/privacy/IP, and QA/release.
+- [Getting started](getting-started.md)
+- [Godot starter prototype](../prototype/README.md)
+- [Project status and validation ledger](project-status.md)
+- [Research notes](RESEARCH_NOTES.md)
+- [Official references](references.md)
+- [Maintainer roadmap](maintainer-roadmap.md)
+- [Community growth plan](community-growth.md)
+- [Open-source maintainer readiness notes](maintainer-notes-openai.md)
+- [GitHub publishing checklist](publishing-checklist.md)
 
-See [project status](project-status.md), [getting started](getting-started.md), [official references](references.md), and the [maintainer roadmap](maintainer-roadmap.md). All technical choices remain provisional until verified with a working build and real-device tests.
+The complete project-specific planning set is in [`examples/samurai-five-realms/`](../examples/samurai-five-realms/).

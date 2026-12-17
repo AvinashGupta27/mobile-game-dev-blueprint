@@ -1,14 +1,21 @@
 # Security policy
 
 ## Scope
-This repository is currently a documentation and template project. It does not ship a game client, service, backend, or account system.
 
-## Reporting
-Do not publish credentials, exploit details involving other people's systems, or personal data in a public issue. Use GitHub private vulnerability reporting if enabled. Otherwise contact the repository owner privately through the contact method on the GitHub profile.
+This repository contains documentation, templates, and a small Godot proof-of-fit prototype. It does not include a backend, authentication service, payment integration, or production game.
 
-## Maintainer guidance
-- Never commit API keys, signing keys, service credentials, or private player data.
-- Revoke and rotate exposed secrets immediately.
-- Review dependencies and GitHub Actions before adding them.
-- Treat local-save tampering and client-side obfuscation honestly; neither is a robust trust boundary.
-- Document affected versions, impact, mitigations, and release notes without exposing users.
+## Reporting a vulnerability
+
+For security concerns in repository content or future code, use GitHub's private vulnerability reporting feature if it is enabled. Otherwise, contact the maintainer privately through the public contact method listed on the repository owner's GitHub profile. Do not publish secrets, exploit details, or private player data in a public issue.
+
+## Response expectations
+
+The maintainer will acknowledge reports as reasonably possible, assess impact, and coordinate a fix or clarification. Do not assume that a security response-time SLA exists unless the repository publishes one.
+
+## Security rules for future code
+
+- Never commit API keys, signing keys, service-account credentials, passwords, or production tokens.
+- Do not put authoritative purchase state or valuable online reward logic in a client-trusted path.
+- Validate server-side entitlements if online purchases or rewards are introduced.
+- Keep admin tooling separate from player builds.
+- Treat obfuscation and asset encryption as deterrents, not security boundaries.

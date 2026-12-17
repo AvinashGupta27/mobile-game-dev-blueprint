@@ -5,9 +5,14 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: docs-check-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate-docs:
@@ -15,10 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.x"
-      - name: Validate Markdown links
+          python-version: "3.13"
+      - name: Check relative Markdown links and anchors
         run: python scripts/check_docs.py
+      - name: Check Godot project resource paths
+        run: python scripts/check_project_resources.py

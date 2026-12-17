@@ -1,7 +1,8 @@
-# Project decision log
+# Project Decision Log
 
-| ID | Date | Decision | Alternatives | Rationale / evidence | Consequences | Revisit trigger |
-|---|---|---|---|---|---|---|
-| ADR-001 | YYYY-MM-DD | | | | | |
+Record decisions that affect engine, architecture, scope, monetization, storage, security or publishing.
 
-Record material decisions. Do not rewrite history; supersede old decisions with a new entry.
+| ID | Date | Decision | Options considered | Reason | Revisit trigger |
+|---|---|---|---|---|---|
+| ADR-0001 | 16 Dec 2026 | Use Godot 4.x Mobile renderer for first proof-of-fit | Godot / Unity Personal / Unreal | Strict zero-engine-cost objective and mobile-first scope; test before locking in | If Android test scene or performance requirements fail |
+| ADR-0002 | 16 Dec 2026 | Offline-first single-player | Always-online / offline-first / multiplayer | Solo scope and no shared-world gameplay | If a validated online feature requires a change |

@@ -1,13 +1,17 @@
 ---
-name: Improvement proposal
-about: Propose a focused improvement to the blueprint
+name: Feature proposal
+about: Suggest a reusable improvement to the blueprint
+title: "[Proposal]: "
 labels: enhancement
+assignees: ''
 ---
 
-## Problem
+## Problem to solve
 
 ## Proposed change
 
-## Who benefits?
+## Who benefits and how?
 
-## Evidence or examples
+## Alternatives considered
+
+## Evidence, examples, or references

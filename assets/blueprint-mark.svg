@@ -1,12 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Mobile Game Dev Blueprint mark</title>
-  <desc id="desc">Original geometric torii gate and rising sun symbol.</desc>
-  <rect width="512" height="512" rx="88" fill="#111827"/>
-  <circle cx="256" cy="185" r="92" fill="#E66A55"/>
-  <path d="M92 171H420L394 137H118Z" fill="#E5E7EB"/>
-  <path d="M126 198H386L369 224H143Z" fill="#E5E7EB"/>
-  <path d="M164 217H196V388H164Z" fill="#E5E7EB"/>
-  <path d="M316 217H348V388H316Z" fill="#E5E7EB"/>
-  <path d="M140 373H372V405H140Z" fill="#9CA3AF"/>
-  <path d="M220 405V455H292V405" fill="none" stroke="#4F9CA8" stroke-width="12" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t d">
+<title id="t">Mobile Game Dev Blueprint</title><desc id="d">Original geometric mark showing a rising sun over a stylized open gate and layered terrain.</desc>
+<rect x="12" y="12" width="216" height="216" rx="32" fill="#101827"/>
+<circle cx="120" cy="75" r="31" fill="#e45b45"/>
+<path d="M34 156 Q76 132 120 156 T206 156" fill="none" stroke="#7dd3c7" stroke-width="6" stroke-linecap="round"/>
+<path d="M42 178 Q82 158 120 178 T198 178" fill="none" stroke="#4f9f9b" stroke-width="5" stroke-linecap="round"/>
+<path d="M73 145 V104 H167 V145 M63 104 H177 M82 104 V92 H158 V104" fill="none" stroke="#f4f1e8" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+<path d="M93 145 V117 H147 V145" fill="none" stroke="#f4f1e8" stroke-width="6"/>
 </svg>

@@ -1,5 +1,1 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Open-ended project discussion
-    url: https://github.com/AvinashGupta27/mobile-game-dev-blueprint/discussions
-    about: Use Discussions for questions and ideas that are not actionable issues.
+blank_issues_enabled: true

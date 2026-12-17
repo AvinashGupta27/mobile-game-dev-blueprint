@@ -1,9 +1,13 @@
-# Bug report
+# Bug Report
 
-## Build / commit
-
-## Device / environment
-Device, OS, engine version, renderer, graphics preset:
+- **Bug ID:**
+- **Build version / Git commit:**
+- **Date:**
+- **Device:**
+- **Android version:**
+- **Graphics preset:**
+- **Severity:** Blocker / Critical / Major / Minor / Cosmetic
+- **Frequency:** Always / Often / Sometimes / Once
 
 ## Steps to reproduce
 1.
@@ -14,11 +18,14 @@ Device, OS, engine version, renderer, graphics preset:
 
 ## Actual result
 
-## Frequency
-Always / often / sometimes / once:
-
 ## Evidence
-Logs, screenshots, or short recording (remove secrets and personal data):
+Attach logs, screenshots or a short recording. Do not include passwords, API keys, account tokens or private player data.
 
-## Severity
-Blocker / critical / major / minor / cosmetic:
+## Workaround (if any)
+
+## Fix verification
+- [ ] Reproduced before fix
+- [ ] Fix applied
+- [ ] Original steps pass
+- [ ] Nearby regression checks pass
+- [ ] Fix committed

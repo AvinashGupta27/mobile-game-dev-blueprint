@@ -1,26 +1,31 @@
-# OS and editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Godot generated data
+# Godot generated cache
 .godot/
 .import/
-export.cfg
-export_presets.cfg
+.export/
 
-# Build output
-build/
-dist/
+# Exported / generated output
 exports/
+builds/
 *.apk
 *.aab
+*.pck
 
-# Local secrets and environment
+# Local-only secrets and signing material
 .env
 .env.*
+!.env.example
 *.keystore
 *.jks
 *.p12
 *.pem
+*.key
+
+# Temporary / local-only files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor / OS files
+.vscode/
+.idea/

@@ -1,21 +1,15 @@
-# Work session — YYYY-MM-DD
+# Work Session Log
 
-## Goal
-
-## Changes made
-- 
-
-## Validation performed
-- Command / device:
-- Actual result:
-- Evidence:
-
-## Resource and stability observations
-- CPU / RAM / GPU / storage:
-- Temperature / fan / crashes:
-
-## Risks and blockers
-- 
-
-## Next action
-- 
+- **Date:**
+- **Start commit:**
+- **Goal:**
+- **Files / systems touched:**
+- **AI prompt / task reference:**
+- **Actions completed:**
+- **Tests actually run:**
+- **Observed laptop behaviour:**
+- **Storage before / after:**
+- **Problems / blockers:**
+- **End commit:**
+- **Drive backup verified:** Yes / No
+- **Next smallest task:**

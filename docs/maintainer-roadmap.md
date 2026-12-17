@@ -1,27 +1,52 @@
-# Maintainer roadmap
+# Maintainer roadmap: from documentation to adoption
 
-## v0.1.x — Documentation baseline
-- Keep public claims aligned with the actual project status.
-- Fix broken links and clarify provisional technical choices.
-- Add examples only when they are reproducible.
-- Collect feedback about clarity and missing templates.
+This roadmap is designed to earn trust and repeat use. It does not promise a number of stars. Do not buy stars, run star exchanges, mass-spam communities, or publish fake usage claims.
 
-## v0.2 — Minimal Godot proof-of-fit
-- Add a small, clean Godot project.
-- Add one placeholder character, a camera, one simple test environment, and a minimal Android export path.
-- Document exact engine version, export toolchain, and device used.
-- Do not add a backend or monetization code.
+## Stage 0 — Publish a trustworthy documentation baseline
 
-## v0.3 — Core gameplay sample
-- Add touch controls, one simple interaction, one enemy patrol/detection state, and local save.
-- Add automated checks where deterministic.
-- Record known limitations and device-specific performance results.
+- [x] Provide a root README with purpose, audience, scope, limitations, and navigation.
+- [x] Convert the nine source planning documents to editable Markdown.
+- [x] Include reusable project, AI-task, asset-license, bug-report, feature-spec, changelog, decision, and work-session templates.
+- [x] Add contribution, security, code-of-conduct, license, and citation files.
+- [x] Generalize personal machine and storage details for public release.
+- [x] Create a public repository and publish the documentation baseline.
+- [x] Add a dependency-free Markdown path / anchor validator and GitHub Actions workflow.
+- [x] Add repository settings and publishing checklists.
+- [x] Add a community growth plan focused on useful content and real adoption.
+- [ ] Add repository topics and enable Discussions in GitHub Settings (manual administrator action still required).
 
-## v0.4 — Reproducible mobile validation
-- Publish test procedures and results from named Android devices.
-- Add memory, frame pacing, thermal, and crash observations.
-- Include only assets with verified redistribution rights.
+## Stage 1 — Prove the first technical decision
 
-## Community growth
+- [x] Add a separate Godot starter project under `prototype/`.
+- [x] Pin the sample to Godot 4.8 stable and document the official download source.
+- [x] Implement a placeholder Cedar Valley environment, third-person controller, camera, keyboard input, and touchscreen controls.
+- [x] Add a simple guard patrol / detection / chase behaviour, a short-range three-hit encounter, player health, dodge, stealth, and a shrine interaction objective.
+- [x] Add CI for headless project import and scene/player/guard/objective initialization.
+- [ ] Verify the prototype opens and feels correct in the desktop editor on the maintainer's laptop.
+- [ ] Export to Android, install on at least one real phone, and publish actual logs and measurements.
 
-Prioritize useful examples, accurate docs, responsive issue triage, reviewed pull requests, and transparent releases. Do not buy stars, run star exchanges, fabricate downloads, or claim user adoption without evidence.
+## Stage 2 — Publish evidence, not marketing claims
+
+- [ ] Test on at least one real Android phone and document model, OS, graphics settings, test scene, and limitations.
+- [ ] Add profiling methodology and a measured report for frame pacing, memory, battery / thermal observations, and crashes.
+- [ ] Include screenshots or a short capture from a genuine running build.
+- [ ] Track each test as Pass / Fail / Not Run.
+
+## Stage 3 — Make the repository useful to outsiders
+
+- [ ] Publish a tagged prototype release only after local editor and Android device validation.
+- [ ] Create `good first issue` items and answer contributor questions promptly.
+- [ ] Invite contributions around docs, localization, device test reports, and safe performance improvements.
+- [ ] Publish a tutorial showing how to adapt the blueprint to a different genre.
+- [ ] Add translations only when a maintainer can review them.
+
+## Stage 4 — Build durable maintainer signals
+
+- [ ] Make small, useful releases with changelogs.
+- [ ] Review issues and pull requests consistently; close stale items with explanations.
+- [ ] Track real adoption signals: forks, external issue reports, independent projects using the templates, merged outside contributions, and reproducible test reports.
+- [ ] Keep dependencies, security, licenses, and references current.
+
+## What matters more than a star target
+
+A high star count can help discovery, but it does not prove that a repository is maintained or useful. The strongest next milestone is a reproducible starter prototype with an actual Android test report. This is what turns the planning pack into a software project others can evaluate and build upon.

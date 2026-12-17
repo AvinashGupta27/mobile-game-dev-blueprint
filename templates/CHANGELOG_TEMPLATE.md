@@ -1,14 +1,16 @@
 # Changelog
 
-Notable changes for each release are recorded here.
+All notable project changes should be recorded here. Keep entries factual and tied to a commit or build.
 
 ## [Unreleased]
 ### Added
+- 
 ### Changed
+- 
 ### Fixed
-### Removed
-### Security
+- 
+### Deferred / Known issues
+- 
 
-## [0.1.0] - YYYY-MM-DD
-### Added
-- Initial documentation baseline.
+## [0.1.0-prototype]
+- Initial placeholder release entry. Replace when the first tested prototype exists.

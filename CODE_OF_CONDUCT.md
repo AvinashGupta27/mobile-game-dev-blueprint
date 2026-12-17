@@ -1,17 +1,11 @@
 # Code of Conduct
 
-## Our commitment
-We want participation to be welcoming, respectful, and constructive for everyone, regardless of experience level, identity, background, or approach to game development.
+We are committed to a respectful, constructive, and accessible community. Everyone participating in issues, discussions, pull requests, and project spaces is expected to:
 
-## Expected behaviour
-- Be respectful and considerate.
-- Critique ideas and code, not people.
-- Accept constructive feedback.
-- Share evidence and uncertainty honestly.
-- Respect privacy, copyright, licenses, and contributor time.
+- Be respectful and assume good intent while discussing disagreements.
+- Give actionable, evidence-based feedback.
+- Welcome newcomers and explain technical decisions without harassment or gatekeeping.
+- Respect privacy, intellectual property, licenses, and attribution.
+- Avoid insults, discrimination, threats, doxxing, spam, and unwanted solicitation.
 
-## Unacceptable behaviour
-Harassment, personal attacks, discriminatory language, doxxing, intimidation, spam, deliberate misinformation, and publishing private information without consent are not acceptable.
-
-## Enforcement
-Report conduct concerns privately to the repository owner through the contact method on the owner's GitHub profile. Include relevant links and context. Maintainers may edit, remove, or reject contributions that violate this policy.
+Maintainers may edit, reject, or remove contributions that violate this code and may restrict participation when necessary. To report a concern, contact the repository maintainers through the GitHub profile associated with this project. Do not use public issues for urgent security reports.

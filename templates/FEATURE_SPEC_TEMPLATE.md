@@ -1,31 +1,36 @@
-# Feature specification
+# Feature Specification
 
-## Goal
-What observable outcome is required?
+- **Feature name:**
+- **Owner:**
+- **Status:** Proposed / Approved / In progress / Tested / Deferred
+- **Milestone:**
 
-## Non-goals
-What must not change or be added?
+## Player problem / purpose
 
-## Target environment
-- Engine/version:
-- Renderer:
-- Platform/device:
-- Existing project commit:
+## Player-facing behaviour
 
-## Files
-List exact files to create or edit.
+## In scope
+- 
+
+## Out of scope
+- 
 
 ## Dependencies
-List each dependency and why it is essential.
 
-## Resource impact
-Estimate editor/RAM/GPU/disk impact. Include a low-resource alternative.
+## Files / systems expected to change
+
+## Performance and laptop impact
+
+## Accessibility / touch-screen requirements
+
+## Risks and failure cases
 
 ## Acceptance criteria
-Write observable pass/fail checks.
+- [ ]
+- [ ]
 
-## Validation
-Exact run steps, expected result, edge cases, and evidence to capture.
+## Test steps
+1.
+2.
 
-## Rollback
-Backup/branch/commit and exact revert procedure.
+## Rollback plan
