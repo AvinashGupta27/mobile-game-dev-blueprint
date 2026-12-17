@@ -4,6 +4,10 @@ const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const GUARD_SCENE: PackedScene = preload("res://scenes/guard.tscn")
 const TOUCH_CONTROLS_SCRIPT: Script = preload("res://scripts/touch_controls.gd")
 
+const PLAYER_SPAWN := Vector3(0.0, 0.05, 6.0)
+const OUT_OF_BOUNDS_Y := -3.0
+const OUT_OF_BOUNDS_XZ := 21.0
+
 var player: PlayerController
 var guard: GuardAI
 var status_label: Label
@@ -11,11 +15,12 @@ var mission_label: Label
 var health_label: Label
 var objective_position: Vector3 = Vector3(7.0, 0.0, -9.0)
 var objective_complete: bool = false
+var checkpoint_position: Vector3 = PLAYER_SPAWN
+var _respawn_sequence: int = 0
 
 func _ready() -> void:
 	InputSetup.configure()
-	_build_environment()
-	_build_world()
+	WorldBuilder.build(self)
 	_spawn_player()
 	_spawn_guard()
 	_build_objective()
@@ -23,98 +28,29 @@ func _ready() -> void:
 	_build_touch_controls()
 	_update_hud()
 
-func _build_environment() -> void:
-	var world_environment := WorldEnvironment.new()
-	var environment := Environment.new()
-	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color(0.37, 0.53, 0.61)
-	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.72, 0.78, 0.8)
-	environment.ambient_light_energy = 0.65
-	world_environment.environment = environment
-	add_child(world_environment)
+func _process(_delta: float) -> void:
+	if player != null and is_instance_valid(player) and not player.is_dead:
+		if _is_out_of_bounds(player.global_position):
+			player.respawn(checkpoint_position)
+			_set_status("You left the playable area. Returned to the latest checkpoint.")
+			_update_hud()
 
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-48.0, -32.0, 0.0)
-	sun.light_energy = 1.05
-	sun.shadow_enabled = true
-	add_child(sun)
+	if guard != null and is_instance_valid(guard):
+		if _is_out_of_bounds(guard.global_position):
+			guard.recover_to_home()
+		elif player != null and is_instance_valid(player) and _is_out_of_bounds(player.global_position):
+			guard.force_return_to_home()
 
-func _build_world() -> void:
-	var ground_body := StaticBody3D.new()
-	ground_body.name = "Ground"
-	var ground_mesh := BoxMesh.new()
-	ground_mesh.size = Vector3(36.0, 0.6, 36.0)
-	var ground_visual := MeshInstance3D.new()
-	ground_visual.mesh = ground_mesh
-	ground_visual.position = Vector3(0.0, -0.3, 0.0)
-	ground_visual.material_override = _make_material(Color(0.24, 0.31, 0.25))
-	ground_body.add_child(ground_visual)
-	var ground_shape := CollisionShape3D.new()
-	var ground_collision := BoxShape3D.new()
-	ground_collision.size = ground_mesh.size
-	ground_shape.shape = ground_collision
-	ground_shape.position = Vector3(0.0, -0.3, 0.0)
-	ground_body.add_child(ground_shape)
-	add_child(ground_body)
-
-	_add_box_visual("ForestPath", Vector3(3.2, 0.025, 25.0), Vector3(0.0, 0.015, -2.0), Color(0.46, 0.39, 0.29))
-	_add_box_visual("River", Vector3(2.2, 0.025, 22.0), Vector3(-12.0, 0.02, 0.0), Color(0.16, 0.42, 0.53))
-	_build_torii_gate(Vector3(7.0, 0.0, -7.2))
-
-	var tree_positions: Array[Vector3] = [
-		Vector3(-7.0, 0.0, -10.0), Vector3(-8.5, 0.0, -2.0),
-		Vector3(-7.5, 0.0, 8.0), Vector3(8.5, 0.0, 7.0),
-		Vector3(12.0, 0.0, 1.0), Vector3(13.0, 0.0, -9.0),
-		Vector3(-13.5, 0.0, -12.0), Vector3(2.0, 0.0, -14.0)
-	]
-	for tree_position in tree_positions:
-		_build_tree(tree_position)
-
-func _build_torii_gate(origin: Vector3) -> void:
-	_add_box_visual("ToriiPillarLeft", Vector3(0.32, 3.0, 0.32), origin + Vector3(-1.35, 1.5, 0.0), Color(0.62, 0.17, 0.12))
-	_add_box_visual("ToriiPillarRight", Vector3(0.32, 3.0, 0.32), origin + Vector3(1.35, 1.5, 0.0), Color(0.62, 0.17, 0.12))
-	_add_box_visual("ToriiCrossbeam", Vector3(3.8, 0.32, 0.48), origin + Vector3(0.0, 2.85, 0.0), Color(0.48, 0.12, 0.1))
-	_add_box_visual("ToriiLowerBeam", Vector3(3.2, 0.18, 0.24), origin + Vector3(0.0, 2.25, 0.0), Color(0.58, 0.16, 0.12))
-
-func _build_tree(origin: Vector3) -> void:
-	var trunk := MeshInstance3D.new()
-	var trunk_mesh := CylinderMesh.new()
-	trunk_mesh.top_radius = 0.16
-	trunk_mesh.bottom_radius = 0.24
-	trunk_mesh.height = 1.8
-	trunk.mesh = trunk_mesh
-	trunk.position = origin + Vector3(0.0, 0.9, 0.0)
-	trunk.material_override = _make_material(Color(0.29, 0.2, 0.14))
-	add_child(trunk)
-
-	var crown := MeshInstance3D.new()
-	var crown_mesh := PrismMesh.new()
-	crown_mesh.size = Vector3(2.2, 2.6, 2.2)
-	crown.mesh = crown_mesh
-	crown.position = origin + Vector3(0.0, 2.55, 0.0)
-	crown.material_override = _make_material(Color(0.13, 0.29, 0.22))
-	add_child(crown)
-
-func _add_box_visual(node_name: String, size: Vector3, position: Vector3, color: Color) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	var visual := MeshInstance3D.new()
-	visual.name = node_name
-	visual.mesh = mesh
-	visual.position = position
-	visual.material_override = _make_material(color)
-	add_child(visual)
-
-func _make_material(color: Color) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.roughness = 0.92
-	return material
+func _is_out_of_bounds(position: Vector3) -> bool:
+	return (
+		position.y < OUT_OF_BOUNDS_Y
+		or absf(position.x) > OUT_OF_BOUNDS_XZ
+		or absf(position.z) > OUT_OF_BOUNDS_XZ
+	)
 
 func _spawn_player() -> void:
 	player = PLAYER_SCENE.instantiate() as PlayerController
-	player.position = Vector3(0.0, 0.05, 6.0)
+	player.position = PLAYER_SPAWN
 	player.attack_requested.connect(_on_player_attack)
 	player.interact_requested.connect(_on_player_interact)
 	player.health_changed.connect(_on_player_health_changed)
@@ -126,6 +62,7 @@ func _spawn_guard() -> void:
 	guard = GUARD_SCENE.instantiate() as GuardAI
 	guard.position = Vector3(-3.0, 0.05, -3.5)
 	guard.player_spotted.connect(_on_guard_spotted)
+	guard.attack_windup_started.connect(_on_guard_attack_windup)
 	guard.player_attacked.connect(_on_guard_attack)
 	guard.defeated.connect(_on_guard_defeated)
 	add_child(guard)
@@ -138,7 +75,9 @@ func _build_objective() -> void:
 	beacon_mesh.height = 0.84
 	beacon.mesh = beacon_mesh
 	beacon.position = objective_position + Vector3(0.0, 0.9, 0.0)
-	var beacon_material := _make_material(Color(0.92, 0.67, 0.24))
+	var beacon_material := StandardMaterial3D.new()
+	beacon_material.albedo_color = Color(0.92, 0.67, 0.24)
+	beacon_material.roughness = 0.9
 	beacon_material.emission_enabled = true
 	beacon_material.emission = Color(0.55, 0.24, 0.05)
 	beacon_material.emission_energy_multiplier = 0.5
@@ -187,7 +126,7 @@ func _build_hud() -> void:
 	layout.add_child(status_label)
 
 	var help_label := Label.new()
-	help_label.text = "WASD: move   •   Right-drag: camera   •   J: attack   •   E: interact   •   C: sneak   •   Shift: dodge"
+	help_label.text = "WASD: move  •  Right-drag: camera  •  J: attack  •  E: interact  •  C: sneak  •  Shift: dodge"
 	help_label.position = Vector2(20.0, 670.0)
 	help_label.add_theme_font_size_override("font_size", 14)
 	help_label.add_theme_color_override("font_color", Color(0.94, 0.95, 0.92))
@@ -199,6 +138,8 @@ func _build_touch_controls() -> void:
 	add_child(controls)
 
 func _on_player_attack() -> void:
+	if player == null or player.is_dead:
+		return
 	if guard == null or not is_instance_valid(guard):
 		_set_status("No guard remains nearby. Continue to the shrine clue.")
 		return
@@ -219,6 +160,8 @@ func _on_player_attack() -> void:
 		_set_status("Hit confirmed. Guard health remaining: %d" % guard.health)
 
 func _on_player_interact() -> void:
+	if player == null or player.is_dead:
+		return
 	if objective_complete:
 		_set_status("Shrine clue recorded. This prototype objective is complete.")
 		return
@@ -227,20 +170,26 @@ func _on_player_interact() -> void:
 		_set_status("Follow the path to the glowing shrine clue.")
 		return
 	objective_complete = true
-	_set_status("Objective complete: you found the Cedar Valley shrine clue.")
+	checkpoint_position = objective_position + Vector3(0.0, 0.05, 2.5)
+	_set_status("Objective complete: shrine clue recorded. Checkpoint updated.")
 	_update_hud()
 
 func _on_guard_spotted() -> void:
 	_set_status("The guard has spotted you and is moving to intercept.")
 
+func _on_guard_attack_windup() -> void:
+	_set_status("The guard is preparing a strike. Dodge now.")
+
 func _on_guard_attack() -> void:
-	if player == null:
+	if player == null or player.is_dead:
 		return
 	if player.is_dodging:
 		_set_status("Dodge successful. The guard missed.")
 		return
-	player.take_damage()
-	_set_status("The guard struck you. Use DODGE to evade its next attack.")
+	if player.take_damage():
+		_set_status("The guard struck you. Watch its wind-up and dodge the next attack.")
+	else:
+		_set_status("The strike did not connect. You are temporarily protected.")
 	_update_hud()
 
 func _on_player_health_changed(remaining_health: int) -> void:
@@ -251,11 +200,15 @@ func _on_stealth_changed(stealthed: bool) -> void:
 	_set_status("Stealth enabled: movement is slower and detection range is reduced." if stealthed else "Stealth disabled.")
 
 func _on_player_defeated() -> void:
-	_set_status("You were overwhelmed. Respawning at the forest path...")
+	_respawn_sequence += 1
+	var sequence_id := _respawn_sequence
+	_set_status("You were overwhelmed. Respawning at the latest checkpoint...")
 	await get_tree().create_timer(1.2).timeout
-	if player != null and is_instance_valid(player):
-		player.respawn(Vector3(0.0, 0.05, 6.0))
-		_set_status("Respawned. Use stealth, dodge, or engage the guard.")
+	if sequence_id != _respawn_sequence:
+		return
+	if player != null and is_instance_valid(player) and player.is_dead:
+		player.respawn(checkpoint_position)
+		_set_status("Respawned with brief damage protection. Continue exploring.")
 		_update_hud()
 
 func _on_guard_defeated() -> void:

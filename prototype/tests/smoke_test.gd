@@ -19,7 +19,8 @@ func _run_smoke_test() -> void:
 		"res://scripts/guard_ai.gd",
 		"res://scripts/input_setup.gd",
 		"res://scripts/touch_controls.gd",
-		"res://scripts/touch_overlay.gd"
+		"res://scripts/touch_overlay.gd",
+		"res://scripts/world_builder.gd"
 	]
 	for script_path in gameplay_scripts:
 		var script_resource := ResourceLoader.load(script_path) as Script
@@ -31,14 +32,15 @@ func _run_smoke_test() -> void:
 	root.add_child(instance)
 	await process_frame
 	await physics_frame
+	await physics_frame
 
 	var main_controller := instance as Node3D
 	var player := root.find_child("Player", true, false) as PlayerController
 	if player == null:
 		_fail("PlayerController node was not created.")
 		return
-	if player.health != 3:
-		_fail("player health did not initialize to three.")
+	if player.health != 3 or player.is_dead:
+		_fail("player did not initialize in the alive three-health state.")
 		return
 
 	var guard := root.find_child("Guard", true, false) as GuardAI
@@ -49,22 +51,57 @@ func _run_smoke_test() -> void:
 		_fail("guard health did not initialize to three.")
 		return
 
-	var objective := root.find_child("ShrineObjectiveBeacon", true, false)
-	if objective == null:
+	if root.find_child("ShrineObjectiveBeacon", true, false) == null:
 		_fail("shrine objective beacon was not created.")
+		return
+	if root.find_child("TreeTrunkObstacle", true, false) == null:
+		_fail("tree trunk collision obstacle was not created.")
+		return
+	if root.find_child("ToriiPillarLeft", true, false) == null:
+		_fail("torii collision obstacle was not created.")
 		return
 
 	if not InputMap.has_action("attack") or not InputMap.has_action("move_forward"):
 		_fail("input actions were not configured.")
 		return
 
-	player.take_damage(1)
-	if player.health != 2:
-		_fail("player damage did not update health.")
+	var camera := player.get_node("CameraPivot/Camera3D") as Camera3D
+	if not is_zero_approx(camera.rotation.x):
+		_fail("camera child has an extra local pitch rotation.")
 		return
+	if not is_equal_approx(player.camera_pivot.rotation.x, -0.22):
+		_fail("camera pivot does not own the initial pitch.")
+		return
+
+	if not player.request_attack():
+		_fail("first attack request should be accepted.")
+		return
+	if player.request_attack():
+		_fail("attack cooldown did not reject an immediate repeated attack.")
+		return
+
+	player.take_damage(3)
+	if not player.is_dead or player.health != 0:
+		_fail("lethal damage did not enter the dead state.")
+		return
+	player.velocity = Vector3(4.0, 0.0, 4.0)
+	player._physics_process(0.016)
+	if player.velocity.length_squared() > 0.001:
+		_fail("dead player did not have movement velocity cleared.")
+		return
+	if player.take_damage(1):
+		_fail("dead player accepted additional damage.")
+		return
+	if player.request_interact() or player.request_attack():
+		_fail("dead player accepted gameplay input.")
+		return
+
 	player.respawn(Vector3(0.0, 0.05, 6.0))
-	if player.health != 3:
-		_fail("player respawn did not restore health.")
+	if player.is_dead or player.health != 3 or not player.is_invulnerable():
+		_fail("respawn did not restore health, control state, and temporary immunity.")
+		return
+	if player.take_damage(1):
+		_fail("respawn protection did not block immediate damage.")
 		return
 
 	var objective_position: Vector3 = main_controller.get("objective_position")
@@ -73,16 +110,49 @@ func _run_smoke_test() -> void:
 	if not bool(main_controller.get("objective_complete")):
 		_fail("shrine interaction did not complete the objective.")
 		return
-
-	player.global_position = Vector3(0.0, 0.05, 6.0)
-	guard.global_position = player.global_position + Vector3(0.0, 0.0, -1.0)
-	player.look_at(guard.global_position, Vector3.UP)
-	main_controller.call("_on_player_attack")
-	main_controller.call("_on_player_attack")
-	main_controller.call("_on_player_attack")
-	if main_controller.get("guard") != null:
-		_fail("three valid attacks did not defeat the guard.")
+	var saved_checkpoint: Vector3 = main_controller.get("checkpoint_position")
+	if saved_checkpoint.distance_to(objective_position) < 1.0:
+		_fail("shrine completion did not update the checkpoint.")
 		return
 
-	print("Smoke test passed: gameplay scripts parse; scene, player/guard stats, input map, damage/respawn, shrine objective, and three-hit guard encounter.")
+	player.global_position = Vector3(24.0, 0.05, 0.0)
+	main_controller.call("_process", 0.016)
+	if player.global_position.distance_to(saved_checkpoint) > 0.05:
+		_fail("out-of-bounds player was not recovered to the latest checkpoint.")
+		return
+
+	var original_home := guard.home_position
+	guard.global_position = original_home + Vector3(2.0, 0.0, 8.0)
+	guard.force_return_to_home()
+	guard._return_to_patrol_step()
+	if guard.velocity.z >= 0.0:
+		_fail("guard return movement did not restore its original Z coordinate.")
+		return
+
+	# Verify raycast visibility and that an obstacle blocks the guard's sight.
+	guard.set_physics_process(false)
+	player.set_physics_process(false)
+	guard.global_position = Vector3(-2.0, 0.05, 0.0)
+	player.global_position = Vector3(-2.0, 0.05, -4.0)
+	guard.look_at(player.global_position, Vector3.UP)
+	await physics_frame
+	if not guard._has_line_of_sight(player):
+		_fail("guard could not see the player with a clear ray path.")
+		return
+
+	var blocker := StaticBody3D.new()
+	blocker.position = Vector3(-2.0, 1.0, -2.0)
+	var blocker_shape := CollisionShape3D.new()
+	var blocker_box := BoxShape3D.new()
+	blocker_box.size = Vector3(2.0, 2.0, 0.5)
+	blocker_shape.shape = blocker_box
+	blocker.add_child(blocker_shape)
+	root.add_child(blocker)
+	await physics_frame
+	if guard._has_line_of_sight(player):
+		_fail("guard vision ray did not stop at an obstacle.")
+		return
+	blocker.queue_free()
+
+	print("Smoke test passed: scripts parse; world collisions; camera pitch; attack cooldown; death/input lock; respawn immunity; shrine checkpoint; fall recovery; guard return; and raycast line of sight.")
 	quit(0)

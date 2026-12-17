@@ -18,14 +18,21 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Install Godot 4.8 stable
+      - name: Download and verify Godot 4.8 stable
         shell: bash
         run: |
           set -euo pipefail
+          cd "$RUNNER_TEMP"
+          GODOT_ZIP="Godot_v4.8-stable_linux.x86_64.zip"
+          GODOT_URL="https://github.com/godotengine/godot/releases/download/4.8-stable/$GODOT_ZIP"
+          curl --fail --location --retry 3 "$GODOT_URL" --output "$GODOT_ZIP"
           curl --fail --location --retry 3 \
-            https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip \
-            --output "$RUNNER_TEMP/godot.zip"
-          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+            https://github.com/godotengine/godot/releases/download/4.8-stable/SHA512-SUMS.txt \
+            --output SHA512-SUMS.txt
+          grep -E "^[0-9a-fA-F]{128}[[:space:]]+$GODOT_ZIP$" SHA512-SUMS.txt > godot-checksum.txt
+          test -s godot-checksum.txt
+          sha512sum --check godot-checksum.txt
+          unzip -q "$GODOT_ZIP" -d "$RUNNER_TEMP/godot"
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
           mv "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" "$RUNNER_TEMP/godot/godot"
@@ -33,5 +40,5 @@ jobs:
       - name: Import project and validate resources
         run: godot --headless --editor --path prototype --quit
 
-      - name: Run scene smoke test
+      - name: Run scene and gameplay regression smoke tests
         run: godot --headless --path prototype --script res://tests/smoke_test.gd
