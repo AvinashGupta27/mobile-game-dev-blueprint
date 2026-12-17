@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile Game Dev Blueprint mark</title>
+  <desc id="desc">Original geometric torii gate and rising sun symbol.</desc>
+  <rect width="512" height="512" rx="88" fill="#111827"/>
+  <circle cx="256" cy="185" r="92" fill="#E66A55"/>
+  <path d="M92 171H420L394 137H118Z" fill="#E5E7EB"/>
+  <path d="M126 198H386L369 224H143Z" fill="#E5E7EB"/>
+  <path d="M164 217H196V388H164Z" fill="#E5E7EB"/>
+  <path d="M316 217H348V388H316Z" fill="#E5E7EB"/>
+  <path d="M140 373H372V405H140Z" fill="#9CA3AF"/>
+  <path d="M220 405V455H292V405" fill="none" stroke="#4F9CA8" stroke-width="12" stroke-linecap="round"/>
+</svg>

@@ -9,16 +9,33 @@
 
 **Build the smallest playable world first. Prove it on a real phone. Expand only when the evidence says it is ready.**
 
-This repository is an open, reusable planning kit for solo developers and small teams building mobile-first 3D games under tight hardware and budget constraints. It includes a worked example: **SAMURAI: FIVE REALMS**, a proposed offline-first, third-person samurai adventure.
+This repository is an open planning kit for solo developers and small teams building mobile-first 3D games under tight hardware and budget constraints. Its worked example is **SAMURAI: FIVE REALMS**, a proposed offline-first, third-person samurai adventure.
 
-> **Current status:** This is a documentation and workflow repository. It does not yet contain a playable game, a Godot project, an Android APK, tested gameplay code, device benchmarks, or a production backend. The engine and performance targets in the example are provisional—not verified results.
+> **Current status:** Documentation and workflow baseline only. This repository does not contain a playable game, Godot project, Android APK, tested gameplay code, device benchmarks, or production backend. The engine and performance targets are provisional—not verified results.
+
+## Start here
+
+Read the [complete SAMURAI: FIVE REALMS project blueprint](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md). It consolidates the original nine planning documents into these subjects:
+
+| Subject | Section |
+|---|---|
+| Project charter, constraints, and success criteria | [Chapter 1](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#1-project-charter) |
+| Game vision, gameplay loop, Cedar Valley, and MVP boundaries | [Chapter 2](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#2-game-design) |
+| Godot architecture, offline-first design, saves, and performance | [Chapter 3](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#3-technical-architecture) |
+| Milestones, AI task contract, and change control | [Chapter 4](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#4-roadmap-and-ai-assisted-workflow) |
+| Laptop safety and storage principles | [Chapter 5](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#5-hardware-safety-and-storage) |
+| Free tools, backups, and asset licensing | [Chapter 6](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#6-free-tools-cloud-workflow-and-asset-licensing) |
+| Player-friendly monetization and global release | [Chapter 7](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#7-monetization-and-global-release) |
+| Security, privacy, and IP protection | [Chapter 8](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#8-security-privacy-and-ip) |
+| QA, test matrix, and release checklist | [Chapter 9](docs/SAMURAI_FIVE_REALMS_BLUEPRINT.md#9-qa-testing-and-release-checklist) |
+
+For a new project, start with [Getting Started](docs/getting-started.md). Review [project status](docs/project-status.md), [official references](docs/references.md), and the [maintainer roadmap](docs/maintainer-roadmap.md).
 
 ## Why this repository exists
 
 Ambitious indie projects can fail from uncontrolled scope, expensive tool choices, unverified assets, fragile AI-generated changes, or late discovery that a design does not run on target phones. This blueprint turns those risks into explicit decisions, small milestones, reusable templates, and test gates.
 
 It is designed to help developers:
-
 - Reduce a large open-world concept to a testable vertical slice.
 - Plan Android-first, offline-first gameplay and defer online services until needed.
 - Evaluate a zero-engine-cost Godot workflow without assuming desktop features are mobile-ready.
@@ -26,30 +43,10 @@ It is designed to help developers:
 - Protect constrained hardware through conservative workloads and storage thresholds.
 - Track asset provenance, licensing, attribution, security, privacy, QA, and release readiness.
 
-## Who this is for
-
-Solo indie developers, students, hobby teams, and small studios planning mobile 3D action-adventures or exploration-heavy games—especially projects starting with free tools and modest hardware.
-
-## Start here
-
-| Your question | Read this |
-|---|---|
-| What are we trying to build? | [Project charter](examples/samurai-five-realms/00-project-charter.md) |
-| How do we keep the first release small? | [Game design](examples/samurai-five-realms/01-game-design.md) |
-| How should systems fit together? | [Technical architecture](examples/samurai-five-realms/02-technical-architecture.md) |
-| How do we work with AI without trusting untested output? | [Roadmap and AI workflow](examples/samurai-five-realms/03-roadmap-and-ai-workflow.md) |
-| How do we protect a modest laptop? | [Hardware safety policy](examples/samurai-five-realms/04-hardware-safety-and-storage.md) |
-| How do we handle tools and asset rights? | [Tools, cloud and licensing](examples/samurai-five-realms/05-tools-cloud-and-asset-licensing.md) |
-| How do we plan a fair business model? | [Monetization and release](examples/samurai-five-realms/06-monetization-and-release.md) |
-| What are the security and privacy limits? | [Security, privacy and IP](examples/samurai-five-realms/07-security-privacy-and-ip.md) |
-| What must pass before release? | [QA and release checklist](examples/samurai-five-realms/08-qa-testing-and-release.md) |
-
-New projects should start with [Getting Started](docs/getting-started.md), then adapt the [templates](templates/). Maintainers should review the [GitHub settings guide](docs/github-settings.md).
-
 ## Core principles
 
 1. **Vertical slice before world expansion.** One enjoyable, complete region is more valuable than five empty maps.
-2. **Offline-first core loop.** Movement, exploration, combat, missions, and local progression should not depend on a server round-trip.
+2. **Offline-first core loop.** Core gameplay should not depend on a server round-trip.
 3. **Real-device proof.** A desktop editor preview is not evidence that a mobile build performs well.
 4. **AI output is a proposal, not a test result.** Review the diff, run the project, capture actual logs, and keep a rollback path.
 5. **Rights before assets.** “Free download” is not a license. Record source, creator, license, permissions, and attribution before shipping.
@@ -57,31 +54,20 @@ New projects should start with [Getting Started](docs/getting-started.md), then 
 
 ## Example project: SAMURAI: FIVE REALMS
 
-The example describes a wandering samurai exploring a mythic archipelago. Its planned first playable region is **Cedar Valley**, a compact Japanese-inspired area with a forest path, shrine, abandoned camp, river crossing, hidden entrance, and lookout ridge.
+The planned first playable region is **Cedar Valley**, a compact Japanese-inspired area with a forest path, shrine, abandoned camp, river crossing, hidden entrance, and lookout ridge.
 
-The current planning baseline:
+The planning baseline is Android-first, third-person, single-player exploration, stealth, and melee combat. Godot 4.x Mobile renderer and GDScript are provisional first proof-of-fit choices. The MVP is one compact region, one enemy archetype, one short objective, one optional secret, local save, and an Android test build. Additional realms are a long-term roadmap, not a first-release commitment.
 
-- Android first; iOS is deferred until Android is stable.
-- Third-person, single-player action-adventure with exploration, stealth, and melee combat.
-- Godot 4.x Mobile renderer and GDScript are provisional first proof-of-fit choices.
-- One compact region, one enemy archetype, one short objective, one optional secret, local save, and an Android test build define the first slice.
-- No real-time multiplayer, shared-world simulation, accounts, ads, purchases, or always-online requirement in the MVP.
-- Additional realms are a long-term roadmap, not a first-release commitment.
-
-See [project status and open decisions](docs/project-status.md) for what is—and is not—validated.
-
-## Repository map
+## Repository layout
 
 ```text
 .
 ├── README.md
-├── docs/                         # How to adapt, validate, and maintain the blueprint
-├── examples/
-│   └── samurai-five-realms/      # Nine project-specific planning documents
-├── templates/                    # Reusable AI, feature, QA, asset, and session templates
-├── .github/                      # Issue / PR templates, CODEOWNERS, CI workflow
-├── assets/                       # Original hand-authored SVG mark
-├── scripts/                      # Dependency-free documentation validation
+├── docs/                   # Consolidated blueprint, status, references, and maintainer guides
+├── templates/              # Reusable project, feature, asset, and work-session templates
+├── assets/                 # Original repository SVG mark
+├── scripts/                # Dependency-free documentation validation
+├── .github/                # Issue / PR templates, CODEOWNERS, CI workflow
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
@@ -103,12 +89,12 @@ These are future implementation and validation tasks. They must not be inferred 
 
 Documentation fixes, more precise source references, tested Godot examples, device measurements, translations, and practical templates are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Label untested ideas as proposals and include reproducible evidence for implementation claims.
 
-If this blueprint saves planning time, consider starring it and sharing the specific part you found useful. Stars are a discovery signal, not a substitute for working examples or maintenance.
+Stars are a discovery signal, not a substitute for working examples or maintenance. Please star the project only if you find it useful.
 
 ## AI assistance and provenance
 
-Some planning material was drafted and organized with AI assistance, then packaged as editable documentation. AI output is not treated as authoritative evidence: technical versions, licensing, store rules, security assumptions, and performance targets must be checked against current sources and real tests. No AI-generated watermark, generator badge, or third-party brand watermark is embedded in the repository artwork. AI assistance is disclosed rather than misrepresented.
+Some planning material was drafted and organized with AI assistance, then edited into repository documentation. AI output is not treated as authoritative evidence: technical versions, licensing, store rules, security assumptions, and performance targets must be checked against current sources and real tests. The repository artwork is an original hand-authored SVG; it contains no generator watermark or third-party brand mark. AI assistance is disclosed rather than misrepresented.
 
 ## License and affiliation
 
-The documentation, templates, and original repository artwork are released under the [MIT License](LICENSE), unless a file states otherwise. Third-party tools, engines, assets, and referenced services retain their own terms and licenses. This independent community project is not affiliated with, endorsed by, or sponsored by OpenAI, Godot Foundation, or Unity Technologies.
+Documentation, templates, and original repository artwork are released under the [MIT License](LICENSE), unless a file states otherwise. Third-party tools, engines, assets, and referenced services retain their own terms and licenses. This independent community project is not affiliated with, endorsed by, or sponsored by OpenAI, Godot Foundation, or Unity Technologies.
