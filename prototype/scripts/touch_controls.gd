@@ -51,7 +51,7 @@ func _release_action(action: StringName) -> void:
 	Input.action_release(action)
 
 func _input(event: InputEvent) -> void:
-	var viewport_size := get_viewport().get_visible_rect().size
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			if event.position.x < viewport_size.x * 0.45 and _joystick_index == -1:
@@ -71,7 +71,7 @@ func _input(event: InputEvent) -> void:
 				_camera_index = -1
 	elif event is InputEventScreenDrag:
 		if event.index == _joystick_index:
-			var offset := event.position - _joystick_origin
+			var offset: Vector2 = event.position - _joystick_origin
 			if offset.length() > 66.0:
 				offset = offset.normalized() * 66.0
 			_joystick_vector = offset / 66.0

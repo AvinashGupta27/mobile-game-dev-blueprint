@@ -8,10 +8,10 @@
 - A procedural Cedar Valley-inspired clearing built from built-in meshes and materials.
 - Third-person movement, camera, mouse control, keyboard input, a virtual joystick, touch camera drag, and on-screen buttons.
 - One simple guard patrol / detection / chase behaviour.
-- A short-range three-hit guard encounter, player health, dodge window, and respawn.
+- A short-range three-hit guard encounter, player health, dodge window, stealth toggle, and respawn.
 - A stealth toggle that reduces movement speed and guard detection range.
 - A shrine-clue interaction objective and HUD feedback.
-- A headless smoke test that verifies scene/player/guard/objective initialization, input actions, player damage/respawn, shrine interaction, and a three-hit guard encounter.
+- A headless smoke test that verifies gameplay-script parsing, scene/player/guard/objective initialization, input actions, player damage/respawn, shrine interaction, and a three-hit guard encounter.
 - GitHub Actions workflows for documentation validation and Godot headless import / smoke testing.
 
 ## Not included
@@ -22,7 +22,7 @@
 
 ## Verification
 
-The GitHub Actions Godot workflow imports the project in headless mode and runs `prototype/tests/smoke_test.gd`. This checks scene initialization and selected gameplay logic paths; it does not certify real-device input, FPS, battery, temperature, or gameplay quality.
+The GitHub Actions Godot workflow imports the project in headless mode and runs `prototype/tests/smoke_test.gd`. This checks gameplay-script parsing, scene initialization, and selected gameplay logic paths; it does not certify real-device input, FPS, battery, temperature, or gameplay quality.
 
 ## Next milestone
 

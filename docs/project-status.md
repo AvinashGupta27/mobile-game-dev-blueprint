@@ -17,11 +17,11 @@
 
 | Claim or feature | Evidence status | Required proof before claiming it works |
 |---|---|---|
-| Godot project import / scene initialization | CI smoke test added for Godot 4.8 | Keep the GitHub Actions import and smoke test passing; then open in the desktop editor |
+| Godot project import / gameplay-script parsing / scene initialization | CI checks added for Godot 4.8 | Keep the GitHub Actions import and smoke test passing; then open in the desktop editor |
 | Android export | Not run | Export, install, and launch on a real Android phone |
 | Third-person controls | Implemented in prototype source; not manually validated on hardware | Test movement, camera, touchscreen input, and screen ratios on actual devices |
-| Enemy patrol / detection | Implemented as a simple prototype state behaviour; CI initializes scene only | Test detection, patrol transitions, and chase behaviour during actual play |
-| Combat / stealth | Basic guard encounter, player health, dodge, and stealth toggle implemented in source; no animation system | Manually test timing, hit feedback, stealth readability, and recovery |
+| Enemy patrol / detection | Implemented as a simple prototype state behaviour; CI validates script parsing and scene setup, not moment-to-moment behaviour | Test detection, patrol transitions, and chase behaviour during actual play |
+| Combat / stealth | Basic guard encounter, player health, dodge, stealth toggle, and respawn implemented in source; no animation system | Manually test timing, hit feedback, stealth readability, and recovery |
 | Save / load | Design only | Restart, force-close, old-schema, low-storage and corruption tests |
 | 30 FPS mobile baseline | Initial hypothesis | Sustained representative gameplay profiling on a named device, with test conditions |
 | 60 FPS on high-tier devices | Optional hypothesis | Sustained thermal and frame-pacing tests across target devices |
@@ -56,7 +56,7 @@ This edition is derived from the supplied documentation archive: nine editable D
 | Guard patrol / detection / chase | Implemented in source | One simple CharacterBody3D state behaviour; no NavigationAgent |
 | Short-range guard combat / player health | Implemented in source | Three-hit guard, player health, dodge window, and respawn; no animation system |
 | Shrine clue objective | Implemented in source | Proximity interaction with HUD feedback |
-| Headless scene smoke test | Added | CI test checks that the scene, player, guard, and objective initialize |
+| Headless scene smoke test | Added | CI checks gameplay-script parsing, scene/player/guard/objective initialization, input actions, damage/respawn, shrine interaction, and guard defeat |
 | Android export / device performance | Not verified | Must be tested on a physical Android phone |
 | Save / load, inventory, quests, settings, audio | Not implemented | Later milestones |
 

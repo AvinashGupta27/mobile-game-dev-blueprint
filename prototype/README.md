@@ -48,7 +48,7 @@ The prototype uses built-in meshes and materials only. It has no imported assets
 - Basic three-hit guard encounter, player health, dodge window, and automatic respawn.
 - Simple stealth toggle that slows the player and reduces the guard detection radius.
 - A shrine-clue interaction objective and HUD feedback.
-- A headless smoke test for scene/player/guard/objective initialization, input actions, damage/respawn, objective interaction, and the three-hit encounter.
+- A headless smoke test for gameplay-script parsing, scene/player/guard/objective initialization, input actions, damage/respawn, objective interaction, and the three-hit encounter.
 
 ## Known limitations
 

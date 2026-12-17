@@ -13,6 +13,20 @@ func _run_smoke_test() -> void:
 		_fail("main scene could not be loaded.")
 		return
 
+	var gameplay_scripts: Array[String] = [
+		"res://scripts/main.gd",
+		"res://scripts/player_controller.gd",
+		"res://scripts/guard_ai.gd",
+		"res://scripts/input_setup.gd",
+		"res://scripts/touch_controls.gd",
+		"res://scripts/touch_overlay.gd"
+	]
+	for script_path in gameplay_scripts:
+		var script_resource := ResourceLoader.load(script_path) as Script
+		if script_resource == null or not script_resource.can_instantiate():
+			_fail("gameplay script could not be parsed: %s" % script_path)
+			return
+
 	var instance := main_scene.instantiate()
 	root.add_child(instance)
 	await process_frame
@@ -70,5 +84,5 @@ func _run_smoke_test() -> void:
 		_fail("three valid attacks did not defeat the guard.")
 		return
 
-	print("Smoke test passed: scene, player/guard stats, input map, damage/respawn, shrine objective, and three-hit guard encounter.")
+	print("Smoke test passed: gameplay scripts parse; scene, player/guard stats, input map, damage/respawn, shrine objective, and three-hit guard encounter.")
 	quit(0)
