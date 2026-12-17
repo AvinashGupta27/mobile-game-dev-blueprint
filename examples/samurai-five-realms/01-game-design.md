@@ -1,4 +1,4 @@
-# SAMURAI: FIVE REALMS (working title)
+# SAMURAI: FIVE REALMS 
 
 Game Design Document
 
