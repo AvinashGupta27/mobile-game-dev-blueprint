@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this blueprint, please cite the repository."
+title: "Mobile Game Dev Blueprint"
+type: software
+authors:
+  - family-names: Gupta
+    given-names: Avinash
+version: 0.1.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/AvinashGupta27/mobile-game-dev-blueprint"
+abstract: "A documentation-first, mobile-first planning blueprint for solo and small-team indie game development."
