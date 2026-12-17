@@ -7,8 +7,8 @@
     <img src="https://img.shields.io/badge/platform-Android%20first-2ea44f" alt="Android first" />
     <img src="https://img.shields.io/badge/engine-Godot%204.8%20stable-478cbf" alt="Godot 4.8 stable" />
     <img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT license" />
-    <a href="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/runs/50008313718"><img src="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/docs-check.yml/badge.svg" alt="Documentation checks — click to view latest verified run" /></a>
-    <a href="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/runs/50008313807"><img src="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/godot-smoke-test.yml/badge.svg" alt="Godot prototype smoke test — click to view latest verified run" /></a>
+    <a href="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/runs/50009286964"><img src="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/docs-check.yml/badge.svg" alt="Documentation checks — click to view latest verified run" /></a>
+    <a href="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/runs/50009287001"><img src="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/godot-smoke-test.yml/badge.svg" alt="Godot prototype smoke test — click to view latest verified run" /></a>
   </p>
 </div>
 
