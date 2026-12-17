@@ -5,8 +5,8 @@
 
 ## [0.2.0] — Godot starter prototype
 - Added a Godot 4.8 starter project with a primitive Cedar Valley test environment.
-- Added third-person movement, camera controls, touchscreen input controls, basic guard AI, a short-range guard encounter, and a shrine interaction.
-- Added a headless scene-initialization smoke test and a Godot GitHub Actions workflow.
+- Added third-person movement, camera controls, touchscreen input controls, basic guard AI, a short-range three-hit guard encounter, player health, dodge, stealth, respawn, and a shrine interaction.
+- Added a headless smoke test for script parsing, scene setup, input actions, player damage/respawn, shrine objective interaction, and guard defeat; added a Godot GitHub Actions workflow.
 - Clarified prototype limitations and the need for real Android-device validation.
 
 ## [0.1.0] — Documentation baseline
