@@ -1,5 +1,4 @@
-# SAMURAI: FIVE REALMS (working title)
-
+# SAMURAI: FIVE REALMS 
 Laptop Safety & Resource Policy
 
 > DOCUMENT 04  \|  VERSION 1.0  \|  16 December 2026
