@@ -84,7 +84,7 @@ See the [example project status and open decisions](docs/project-status.md) for 
 ├── README.md
 ├── docs/                         # How to adapt, validate, and maintain the blueprint (including character physics)
 ├── examples/
-│   └── samurai-five-realms/      # Nine editable project-planning documents
+│   └── samurai-five-realms/      # Ten editable project-planning documents
 ├── prototype/                    # Godot 4.8 Cedar Valley proof-of-fit project
 ├── templates/                    # Reusable project, AI, QA, and asset templates
 ├── .github/                      # Issue / PR templates and CI workflows
