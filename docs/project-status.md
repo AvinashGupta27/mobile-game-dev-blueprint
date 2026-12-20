@@ -40,6 +40,18 @@ Use this table as the authoritative status source. Other documents should link h
 | Multiplayer / backend / accounts | Not in MVP | No | No | N/A | No |
 | Ads / billing / analytics | Deferred | No | No | N/A | No |
 
+| Five female character roster | Yes | No; planning/specification only | No | Not run | No |
+| Distinct character face/body/hair identities | Yes | No production character assets | No | Not run | No |
+| Shared universal wardrobe | Yes | No; requirements documented | No | Not run | No |
+| Outfit compatibility across five characters | Yes; 5 × 19 initial reference pairings | No | No | Not run | No |
+| Production character meshes / facial rigs | Yes | No | No | Not run | No |
+| Production outfit meshes / materials | Yes | No; references only | No | Not run | No |
+| Hair secondary-motion simulation | Yes | No | No | Not run | No |
+| Cloth / garment simulation | Yes | No | No | Not run | No |
+| Jewellery / rigid accessory dynamics | Yes | No | No | Not run | No |
+| Wind coupling for hair / cloth / foliage | Yes | No | No | Not run | No |
+| Per-character wardrobe persistence | Yes | No | No | Not run | No |
+
 ## What CI currently proves
 
 The GitHub Actions workflows validate:
@@ -65,12 +77,13 @@ These are automated source/project checks. They do **not** simulate interactive 
 
 ## Immediate next milestones
 
-1. Open and play the repaired prototype in the Godot 4.8 desktop editor.
-2. Implement versioned local save/load with atomic writes, previous-save backup, corruption handling and migration.
-3. Implement settings (camera, audio, graphics, UI scaling and input options).
-4. Add a reusable mission/objective framework and one optional secret.
-5. Add a basic animation and sound-event pass.
-6. Prepare Android export only after desktop behaviour is reviewed; build a debug APK and test on at least two physical Android devices.
-7. Record a reproducible benchmark report before publishing mobile performance claims.
+1. Open and play the repaired prototype in the Godot 4.8 desktop editor; keep it as the current proof-of-fit baseline.
+2. Approve five distinct character identity sheets and a shared skeleton / body-proportion strategy.
+3. Build one character + one reference outfit as a production pipeline test; validate rigging, fabric materials, hair and motion before scaling to the other four.
+4. Implement the universal wardrobe data model and test all outfit/character fit combinations.
+5. Prototype hair, cloth, accessory and wind simulation with mobile quality tiers; measure before setting budgets.
+6. Implement versioned local save/load, wardrobe persistence, settings, a reusable mission framework and an optional secret.
+7. Prepare Android export only after desktop behaviour is reviewed; build a debug APK and test on at least two physical Android devices.
+8. Record reproducible frame-pacing, memory, battery and thermal reports before publishing mobile performance claims.
 
-See [the detailed prototype audit](prototype-audit-2026-12-17.md), [implementation architecture](implementation-architecture.md), and [maintainer roadmap](maintainer-roadmap.md).
+See [the detailed prototype audit](prototype-audit-2026-12-17.md), [implementation architecture](implementation-architecture.md), [maintainer roadmap](maintainer-roadmap.md), [character / wardrobe specification](../examples/samurai-five-realms/09-character-roster-and-wardrobe.md), and [physics requirements](character-physics-and-clothing.md).
