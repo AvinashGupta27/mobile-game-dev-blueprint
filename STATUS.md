@@ -2,7 +2,7 @@
 
 **Current baseline: documentation plus Godot starter prototype.**
 
-The repository contains nine editable SAMURAI planning documents, reusable templates, maintainer policies, a Godot 4.8 starter prototype, data-driven guard/mission examples and CI workflows.
+The repository contains editable SAMURAI planning documents, reusable templates, maintainer policies, a Godot 4.8 starter prototype, data-driven guard/mission examples and CI workflows. The planning baseline now also specifies a five-female-character roster, a shared universal wardrobe, and hair / cloth / accessory physics requirements; these are not yet implemented.
 
 ## Latest source-level fixes
 
@@ -22,6 +22,7 @@ The repository contains nine editable SAMURAI planning documents, reusable templ
 - No local save/load, settings menu, inventory, general mission framework, optional secret, animation rig, audio event system or navigation mesh/pathfinding.
 - Player attacks still use simple range/facing checks and cooldown; there is no weapon hitbox or animation-driven combat.
 - No backend, multiplayer, accounts, ads, analytics or billing integration.
-- No production game assets or store release.
+- No production game assets or store release. Character / outfit reference images and specs do not constitute production-ready 3D assets.
+- Five playable characters, universal wardrobe, production hair/cloth physics and the associated animation / asset pipelines remain planned, not implemented.
 
 Use docs/project-status.md as the single feature-status source of truth and docs/prototype-audit-2026-12-17.md for the remediation details.
