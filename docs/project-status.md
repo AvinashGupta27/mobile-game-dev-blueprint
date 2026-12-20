@@ -39,8 +39,19 @@ Use this table as the authoritative status source. Other documents should link h
 | FPS / memory / battery / thermal | Yes | No measurements | No | Not run | No |
 | Multiplayer / backend / accounts | Not in MVP | No | No | N/A | No |
 | Ads / billing / analytics | Deferred | No | No | N/A | No |
+| Five female character roster | Yes | No; planning/specification only | No | Not run | No |
+| Distinct character face/body/hair identities | Yes | No production character assets | No | Not run | No |
+| Shared universal wardrobe | Yes | No; requirements documented | No | Not run | No |
+| Outfit compatibility across five characters | Yes; 5 × 19 initial reference pairings | No | No | Not run | No |
+| Production character meshes / facial rigs | Yes | No | No | Not run | No |
+| Production outfit meshes / materials | Yes | No; references only | No | Not run | No |
+| Hair secondary-motion simulation | Yes | No | No | Not run | No |
+| Cloth / garment simulation | Yes | No | No | Not run | No |
+| Jewellery / rigid accessory dynamics | Yes | No | No | Not run | No |
+| Wind coupling for hair / cloth / foliage | Yes | No | No | Not run | No |
+| Per-character wardrobe persistence | Yes | No | No | Not run | No |
 
-
+## What CI currently proves
 
 The GitHub Actions workflows validate:
 
