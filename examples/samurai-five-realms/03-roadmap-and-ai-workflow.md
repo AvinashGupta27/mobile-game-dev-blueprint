@@ -13,17 +13,30 @@ Use one main AI-assisted development thread / agent at a time. GPT may draft cod
 
 ## 2. Milestone roadmap
 
+The roadmap now reflects the owner-approved direction: a mobile open-world fantasy action-adventure with **five female playable characters**, a universal wardrobe, highly detailed outfits, and expressive hair / cloth / movement physics. The existing Godot starter remains a technical proof-of-fit, not the finished game.
+
 | Phase | Deliverable | Exit gate |
 | --- | --- | --- |
-| 0 - Protect & prepare | Backup plan, Git repo, Drive folder, project docs, laptop baseline | A restore test succeeds; no tools installed without checking available space. |
-| 1 - Engine proof-of-fit | Small Godot project, one 3D test scene, player capsule, camera, Android export test | Editor stable on laptop; Android test installs and runs on a real phone. |
-| 2 - Core controller | Third-person movement, camera drag, touch UI, settings | Controls are readable and responsive; no repeated crashes. |
-| 3 - Combat & stealth | One enemy, patrol / detection, attack, dodge, hit feedback | One encounter is playable and understandable. |
-| 4 - Cedar Valley slice | Small environment, shrine, river, camp, hidden route | Player can explore, find a secret and finish one short objective. |
-| 5 - Save / polish | Local save, UI feedback, audio, performance tiers | Save survives app restart; test build meets baseline target on phone. |
-| 6 - Closed test | Small invited test cohort, crash reports, player feedback | Critical issues fixed; players understand first 10 minutes. |
-| 7 - Online commerce | Optional accounts, cloud sync, rewarded ads and cosmetic purchases | Store-policy and privacy review complete; test transactions pass. |
-| 8 - Expansion | More regions and content | Only proceed if retention, device coverage and budget justify expansion. |
+| 0 — Protect, baseline and repository | Git history, backups, project charter, asset provenance register, hardware baseline | Restore test succeeds; approved scope and current prototype status are recorded. |
+| 1 — Engine and controller proof-of-fit | Godot 4.8 prototype, third-person camera, mobile input, basic encounter and one test region | Desktop editor is stable; real Android export and installation are verified before mobile readiness is claimed. |
+| 2 — Five-character identity foundation | Five distinct female character identity sheets; face / body / hair design lock; shared humanoid rig strategy; placeholder-to-production replacement plan | Owner approves all five identities; each remains recognisable under the same lighting, expressions and camera tests. |
+| 3 — Universal wardrobe and outfit pipeline | Shared wardrobe catalogue; production garment workflow; outfit fitting for all five characters; hair, jewellery, headwear and accessory slots | Every approved outfit can be equipped by every character; compatibility, deformation and clipping checks pass. No outfit is character-locked by default. |
+| 4 — Hair, cloth, accessory and wind simulation | Hair secondary motion; cloth layers; rigid accessory dynamics; body collision; shared wind input; quality tiers | Walk / run / turn / jump / fall / land / wind tests pass without severe clipping, jitter or unstable simulation on target devices. |
+| 5 — Character movement and combat animation | Locomotion state machine, transitions, grounded and airborne motion, dodge, attacks, hit reactions, landing and interaction animations | All five characters use the shared gameplay animation contract; no character-specific breakage in core movement. |
+| 6 — First open-world vertical slice | One polished, compact region; exploration loop; traversal; NPC / enemy encounter; mission, optional discovery and environmental response | A complete beginning-to-end playable session works on a real Android device at the declared graphics tier. |
+| 7 — Wardrobe UX, progression and persistence | Character selection, wardrobe UI, shared inventory, per-character equipped loadouts, local save / load, settings and accessibility | Outfit and appearance choices persist independently for all five characters across app restarts; corrupt-save recovery is tested. |
+| 8 — Android optimisation and closed test | Graphics tiers, profiling, memory / thermal / battery checks, crash logging, device matrix and invited test | Reproducible device reports meet agreed frame-pacing, memory and stability budgets; critical issues are resolved. |
+| 9 — World expansion and optional online services | Additional regions, quests, cosmetics and only later optional cloud / account / commerce services | Expand only after the first region has real-device evidence and scope / budget approval; online features receive security and privacy review. |
+
+### Phase sequencing rules
+
+- Build the shared skeleton, character proportions and clothing attachment conventions before mass-producing outfits.
+- Build a single vertical-slice character first to validate rig, material, hair, clothing and physics pipelines; then scale the validated pipeline to the other four. This is a production sequence, not a reduction of the planned five-character roster.
+- Design the wardrobe as shared data and reusable assets. Every outfit must be tested on all five character bodies; the current reference catalogue is a starting set, not a limit on future content.
+- Preserve the supplied outfit references as design constraints. Do not silently recolour, simplify or redesign them during 3D production. 3D garments must be constructed to preserve the reference design while remaining wearable and simulatable.
+- Use *Rise of the Ronin* only as a broad benchmark for grounded in-game rendering quality. Do not copy its characters, outfits, assets, animations, story or UI.
+- High-fidelity hair and cloth are quality goals, not permission to ignore mobile budgets. Use measured simulation tiers, distance-based simplification and stable fallbacks.
+- Do not expand to more regions before the first vertical slice is enjoyable, stable and measured on real devices.
 
 ## 3. The first 10 work sessions
 
