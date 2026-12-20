@@ -9,14 +9,14 @@ Game Design Document
 
 ## 1. Product vision
 
-A lone wandering samurai travels through a mythic archipelago of distinct realms. Players are rewarded for curiosity: noticing environmental clues, finding hidden paths, helping strangers, uncovering old stories and choosing when to fight, sneak or simply explore. The world should feel inviting even when the player is not following a mission marker.
+A mobile-first open-world fantasy action-adventure set across a mythic archipelago of distinct realms. The planned playable roster contains **five female characters**, each with her own permanent face, body identity, hairstyle and personality. Players are rewarded for curiosity: noticing environmental clues, finding hidden paths, helping strangers, uncovering old stories and choosing when to fight, sneak or simply explore. The first release is proven through one compact but complete open-world region before expansion.
 
 ## 2. Genre and player promise
 
 | Element | Design direction |
 | --- | --- |
-| Genre | Third-person action-adventure; open-region exploration; stealth; melee combat. |
-| Player fantasy | Be a skilled wandering samurai whose choices and discoveries shape a personal journey. |
+| Genre | Third-person mobile open-world action-adventure; exploration; traversal; optional stealth; melee combat; character and wardrobe customisation. |
+| Player fantasy | Explore a mythic world as one of five distinct female characters; each character keeps her identity while sharing the same wardrobe. |
 | Core promise | A beautiful world worth exploring, meaningful discoveries, responsive combat and fair progression. |
 | Session style | Short mobile sessions are supported, but the world also rewards longer exploration sessions. |
 | Business model | Free-to-play with optional cosmetics, expansions and rewarded ads; no pay-to-win. |
@@ -53,7 +53,15 @@ A compact Japanese-inspired region for the first playable slice. Initial block-o
 | Snow Kingdom | Snowfields, frozen passes, pine forests | Cold exposure as a light optional system, tracking in snow | Future expansion |
 | Island Chain | Coasts, reefs, cliffs, jungle interiors | Boats / traversal, storms, coastal mysteries | Future expansion |
 
-## 6. Character and controls
+## 6. Five-character roster and universal wardrobe
+
+- The planned core roster is five female playable characters. Their names, biographies and final individual designs remain owner-defined and must not be invented by implementation agents.
+- Each character has a distinct, persistent face, facial proportions, body proportions, hair identity, expressions and personality.
+- **Any character can wear any outfit.** The wardrobe is shared; clothing is not character-locked by default.
+- Every outfit must be fitted and validated against all five character bodies. Preserve the approved reference silhouette, palette, layers, embroidery, ornaments and accessories when building 3D garments.
+- Hair, clothing, jewellery, headwear and accessories must support the character animation and physics pipeline. Outfit changes must not alter a character's face or identity.
+- Character appearance references and supplied garment references are design inputs only. Production meshes, materials, rigs and animations must be built and licensed/cleared separately.
+- See [Character Roster and Universal Wardrobe](09-character-roster-and-wardrobe.md) and [Character, Hair, Cloth and Accessory Physics Requirements](../../docs/character-physics-and-clothing.md).
 
 | Control | Mobile interaction |
 | --- | --- |
@@ -69,7 +77,7 @@ A compact Japanese-inspired region for the first playable slice. Initial block-o
 
 | Included in first slice | Explicitly deferred |
 | --- | --- |
-| One playable samurai, third-person camera, touch controls | Multiple playable characters, co-op, PvP |
+| One temporary production-validation character, third-person camera, touch controls | Five-character production roster is a later gated milestone; co-op and PvP remain deferred |
 | One small region, one short mission, one optional secret | Five complete worlds, seamless globe, vehicles / boats |
 | One enemy archetype, basic patrol and detection | Large enemy factions, advanced squad tactics, boss roster |
 | Basic sword attack, dodge and hit feedback | Deep combo tree, weapon crafting, complex dismemberment |
@@ -84,9 +92,11 @@ A compact Japanese-inspired region for the first playable slice. Initial block-o
 - Monetization must not sell combat power or remove essential story content from free players.
 - Do not copy protected characters, maps, music, animations, UI or story from other games. Use references only to study broad design qualities.
 
-## 9. Visual and audio direction
+## 9. Visual, character and audio direction
 
-- Aim for grounded fantasy realism through strong composition, believable scale, material response, environmental storytelling and careful colour design - not by enabling every expensive graphics feature.
+- Target detailed, high-quality in-game character rendering with coherent anatomy, recognisable faces, expressive eyes, carefully authored hair, rich garment materials and believable lighting. Final stylisation must follow owner-approved character look development; do not treat a single game reference as a character-design source.
+- Preserve the exact supplied outfit designs during production garment construction. Do not generate substitute designs, recolour them, or simplify their identifying details.
+- Hair, cloth, jewellery and accessories should react convincingly to movement, gravity, wind and airborne motion. See the dedicated physics requirements and mobile simulation tiers.
 - Use baked lighting for static spaces, a small number of dynamic lights, selective fog / particles, controlled foliage density and clear silhouettes.
 - Give each realm a distinct visual identity so players can recognise it from landmarks, vegetation, architecture, weather and colour palette.
 - Build ambience from original or correctly licensed layers: wind, leaves, distant wildlife, water, footsteps and restrained musical cues.
