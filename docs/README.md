@@ -7,6 +7,8 @@
 - [Implementation architecture](implementation-architecture.md)
 - [Provisional performance budget](performance-budget.md)
 - [Asset pipeline and provenance](asset-pipeline.md)
+- [Character, hair, cloth and accessory physics requirements](character-physics-and-clothing.md)
+- [Five-character roster and universal wardrobe](../examples/samurai-five-realms/09-character-roster-and-wardrobe.md)
 - [Regional release compliance worksheet](regional-compliance-matrix.md)
 - [Research notes](RESEARCH_NOTES.md)
 - [Official references](references.md)
