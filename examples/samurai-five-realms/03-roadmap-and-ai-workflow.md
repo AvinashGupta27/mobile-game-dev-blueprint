@@ -40,15 +40,15 @@ The roadmap now reflects the owner-approved direction: a mobile open-world fanta
 
 ## 3. The first 10 work sessions
 
-1. Confirm the engine decision and read the current stable-version download and Android export guide.
-2. Create the local Git repository and a first empty project; commit the clean baseline.
-3. Build a small static test environment and record editor memory / temperature / stability observations.
-4. Add a third-person placeholder character and follow camera.
-5. Add mobile movement and camera touch controls.
-6. Export a test APK and install it on a real Android phone.
-7. Add one basic enemy patrol and a simple detection state.
-8. Add one short interaction / mission trigger and local save.
-9. Profile the same scene on laptop and phone; reduce expensive features if needed.
+1. Confirm the Godot 4.8 proof-of-fit decision and read the official Android export guide.
+2. Review the current prototype, create a restore point and commit the clean baseline.
+3. Play and audit the Cedar Valley test scene; record editor memory / temperature / stability observations.
+4. Finalise five separate female character identity sheets with owner approval.
+5. Define common rig, body-proportion ranges, face/hair identity boundaries and attachment slots.
+6. Build one representative character and one demanding reference outfit to validate the production pipeline.
+7. Prototype shared wardrobe equip/unequip and verify fit on all five character bodies.
+8. Prototype hair / cloth / accessory motion for walk, run, turn, jump, fall, land and wind.
+9. Export a test APK and profile the prototype on real Android hardware before choosing simulation and graphics tiers.
 10. Write a milestone review and decide whether to continue, simplify or change the engine.
 
 ## 4. GPT task contract
