@@ -85,6 +85,38 @@ Because players do not see or interact with one another, 100,000 people playing 
 - Keep at least one previous valid local save until the new save is confirmed.
 - Never store API secrets, payment credentials or private signing keys in the game client.
 
+## 8. Five-character, shared-wardrobe and simulation architecture
+
+The game direction includes five female playable characters with distinct permanent identities and one shared wardrobe. This is a planned architecture requirement; the current starter prototype does not implement it.
+
+### Character identity layer
+- Keep character identity data separate from equipment data.
+- Each character owns stable identifiers for face, body proportions, hair identity, voice/personality metadata and animation profile.
+- Prefer a shared humanoid skeleton / animation contract where feasible, with per-character corrective deformation or retargeting where necessary.
+- Do not reduce five characters to colour swaps of one face or body.
+
+### Shared wardrobe layer
+- Store outfit definitions once in a shared catalogue. Each character stores only equipped item IDs and appearance choices.
+- Outfit compatibility defaults to all five characters.
+- Use common attachment slots and author garment fitting for the full approved body-proportion range.
+- Keep hair, headwear, jewellery, footwear, garments and accessories as independently managed slots with collision / clipping rules.
+- Validate every outfit-character pair. With five characters and 19 initial outfit references, the first compatibility matrix contains 95 pairings; this is a test target, not an implementation claim.
+- Preserve the approved source design when constructing 3D garments. Rights and provenance must be recorded before any reference image or derived production asset is published or shipped.
+
+### Motion and physics layer
+- Feed locomotion state, character velocity, acceleration, airborne state and a shared environmental wind signal into hair / cloth / accessory simulation.
+- Distinguish deformable cloth from rigid or semi-rigid ornaments such as jewellery, chains, hairpins, crystals and feather structures.
+- Use proxy collision, controlled simulation frequency and distance-based quality tiers. Avoid assuming full-resolution per-strand hair and full-garment simulation is viable on all phones.
+- Provide stable fallbacks for low-power devices and low-frame-rate conditions.
+- Define measurable budgets only after profiling representative Android hardware.
+
+### Dependency order
+1. Lock skeleton, body proportions and attachment conventions.
+2. Validate one character and one demanding outfit through movement and simulation.
+3. Generalise the asset pipeline and validate the remaining four characters.
+4. Run the full outfit compatibility matrix and regression checks.
+5. Profile device tiers, tune quality settings and document visual trade-offs.
+
 ## Official references
 
 [S1] Godot Engine license - https://godotengine.org/license/
