@@ -43,6 +43,8 @@ Solo indie developers, students, hobby teams, and small studios planning a mobil
 | How do we keep the first release small? | [Game design document](examples/samurai-five-realms/01-game-design.md) |
 | How should the systems fit together? | [Technical architecture](examples/samurai-five-realms/02-technical-architecture.md) |
 | How do we work with AI without trusting untested output? | [Roadmap and AI workflow](examples/samurai-five-realms/03-roadmap-and-ai-workflow.md) |
+| What is the five-character / universal-wardrobe direction? | [Character roster and wardrobe](examples/samurai-five-realms/09-character-roster-and-wardrobe.md) |
+| How should hair, cloth and accessory physics work? | [Character physics requirements](docs/character-physics-and-clothing.md) |
 | How do we avoid overloading a modest laptop? | [Hardware safety policy](examples/samurai-five-realms/04-hardware-safety-and-storage.md) |
 | How do we handle tools and asset rights? | [Tools, cloud and licensing](examples/samurai-five-realms/05-tools-cloud-and-asset-licensing.md) |
 | How do we plan a fair business model? | [Monetization and release](examples/samurai-five-realms/06-monetization-and-release.md) |
@@ -80,7 +82,7 @@ See the [example project status and open decisions](docs/project-status.md) for 
 ```text
 .
 ├── README.md
-├── docs/                         # How to adapt, validate, and maintain the blueprint
+├── docs/                         # How to adapt, validate, and maintain the blueprint (including character physics)
 ├── examples/
 │   └── samurai-five-realms/      # Nine editable project-planning documents
 ├── prototype/                    # Godot 4.8 Cedar Valley proof-of-fit project
