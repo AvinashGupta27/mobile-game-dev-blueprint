@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- Updated the game roadmap for a five-female-character open-world direction, shared wardrobe compatibility, production garment pipeline, high-quality hair / cloth / accessory physics, animation integration and staged Android validation.
+- Added character roster / wardrobe specification and character physics requirements; explicitly marked these as design requirements, not implemented features.
 - Fixed player death/input lock, out-of-bounds checkpoint recovery, camera pitch ownership, guard return-to-home, guard vision raycasts, and environment collision.
 - Improved responsive touch controls, safe-area margins, touch sensitivity, and focus-loss input cleanup.
 - Extracted world construction and added a JSON content catalog for guard and shrine mission tuning.
