@@ -19,6 +19,10 @@ This roadmap is designed to earn trust and repeat use. It does not promise a num
 - [x] Add performance-budget, asset-pipeline, implementation-architecture and regional compliance worksheets.
 - [x] Add benchmark, filled feature-spec, bug-report and example asset-license templates.
 - [ ] Add repository topics and enable Discussions in GitHub Settings (manual administrator action still required).
+- [x] Add concise repository-wide Codex instructions and a repository-specific Godot verification skill.
+- [x] Add an optional, maintainer-triggered, read-only Codex PR review workflow.
+- [ ] Configure the optional `OPENAI_API_KEY` Actions secret only if API billing/credits are available and the maintainer wants to run the workflow.
+- [ ] Execute the first Codex PR review and record the actual report and human verification; workflow files alone are not evidence of usage.
 
 ## Stage 1 — Prove the first technical decision
 

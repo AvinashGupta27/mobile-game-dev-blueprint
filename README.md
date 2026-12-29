@@ -7,8 +7,8 @@
     <img src="https://img.shields.io/badge/platform-Android%20first-2ea44f" alt="Android first" />
     <img src="https://img.shields.io/badge/engine-Godot%204.8%20stable-478cbf" alt="Godot 4.8 stable" />
     <img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT license" />
-    <a href="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/runs/50009286964"><img src="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/docs-check.yml/badge.svg" alt="Documentation checks — click to view latest verified run" /></a>
-    <a href="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/runs/50009287001"><img src="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/godot-smoke-test.yml/badge.svg" alt="Godot prototype smoke test — click to view latest verified run" /></a>
+    <a href="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/docs-check.yml"><img src="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/docs-check.yml/badge.svg" alt="Documentation checks — click to view latest verified run" /></a>
+    <a href="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/godot-smoke-test.yml"><img src="https://github.com/AvinashGupta27/mobile-game-dev-blueprint/actions/workflows/godot-smoke-test.yml/badge.svg" alt="Godot prototype smoke test — click to view latest verified run" /></a>
   </p>
 </div>
 
@@ -50,6 +50,7 @@ Solo indie developers, students, hobby teams, and small studios planning a mobil
 | How do we plan a fair business model? | [Monetization and release](examples/samurai-five-realms/06-monetization-and-release.md) |
 | What are the security and privacy limits? | [Security, privacy and IP](examples/samurai-five-realms/07-security-privacy-and-ip.md) |
 | What must pass before calling a feature complete? | [QA and release checklist](examples/samurai-five-realms/08-qa-testing-and-release.md) |
+| How do we use Codex safely for repeatable maintenance? | [Codex maintainer workflows](docs/codex-maintainer-workflows.md) |
 
 For a new project, begin with [Getting Started](docs/getting-started.md), then copy and adapt the [templates](templates/). For engineering detail, see the [implementation architecture](docs/implementation-architecture.md), [prototype audit](docs/prototype-audit-2026-12-17.md), [performance budget](docs/performance-budget.md), and [asset pipeline](docs/asset-pipeline.md). Maintainers can use the [GitHub settings guide](docs/github-settings.md) and [community growth plan](docs/community-growth.md).
 

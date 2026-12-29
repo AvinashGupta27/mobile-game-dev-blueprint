@@ -1,0 +1,143 @@
+name: Codex read-only pull request review
+
+on:
+  workflow_dispatch:
+    inputs:
+      pull_request_number:
+        description: "Open pull request number from this repository"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      report: ${{ steps.run_codex.outputs.final-message }}
+    steps:
+      - name: Require API key configuration without exposing the secret
+        env:
+          API_KEY_PRESENT: ${{ secrets.OPENAI_API_KEY != '' }}
+        run: |
+          if [ "$API_KEY_PRESENT" != "true" ]; then
+            echo "::error::Add OPENAI_API_KEY as a repository Actions secret before running this optional workflow."
+            exit 1
+          fi
+
+      - name: Check out trusted main-branch instructions
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate target pull request
+        id: validate_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pull_request_number }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          number = os.environ["PR_NUMBER"]
+          repository = os.environ["GH_REPOSITORY"]
+
+          if not re.fullmatch(r"[1-9][0-9]*", number):
+              sys.exit("pull_request_number must be a positive integer")
+
+          result = subprocess.run(
+              ["gh", "api", f"repos/{repository}/pulls/{number}"],
+              check=True,
+              capture_output=True,
+              text=True,
+          )
+          pr = json.loads(result.stdout)
+          base_repo = (pr.get("base", {}).get("repo") or {}).get("full_name")
+          head_repo = (pr.get("head", {}).get("repo") or {}).get("full_name")
+          base_branch = pr.get("base", {}).get("ref")
+          state = pr.get("state")
+          head_sha = pr.get("head", {}).get("sha")
+
+          if base_repo != repository:
+              sys.exit("The pull request does not target this repository.")
+          if head_repo != repository:
+              sys.exit("For security, this manual Codex workflow currently accepts same-repository branches only; review fork PRs manually.")
+          if base_branch != "main" or state != "open":
+              sys.exit("The pull request must be open and target main.")
+          if not head_sha:
+              sys.exit("GitHub did not return a pull request head SHA.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"head_sha={head_sha}\n")
+          PY
+
+      - name: Fetch and verify pull request head
+        env:
+          PR_NUMBER: ${{ inputs.pull_request_number }}
+          EXPECTED_HEAD_SHA: ${{ steps.validate_pr.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin \
+            "refs/heads/main:refs/remotes/origin/main" \
+            "+refs/pull/$PR_NUMBER/head:refs/remotes/origin/pr-$PR_NUMBER"
+          actual_head_sha="$(git rev-parse "refs/remotes/origin/pr-$PR_NUMBER")"
+          if [ "$actual_head_sha" != "$EXPECTED_HEAD_SHA" ]; then
+            echo "::error::The pull request changed during setup. Re-run the workflow."
+            exit 1
+          fi
+          git merge-base origin/main "refs/remotes/origin/pr-$PR_NUMBER" >/dev/null
+
+      # Codex is the final step in this job. It has no GitHub write permissions.
+      - name: Run Codex review in a read-only sandbox
+        id: run_codex
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          allow-users: AvinashGupta27
+          permission-profile: ":read-only"
+          safety-strategy: drop-sudo
+          prompt-file: .github/prompts/codex-pr-review.md
+
+  save-report:
+    needs: review
+    if: needs.review.outputs.report != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Write review report as plain text
+        env:
+          CODEX_REPORT: ${{ needs.review.outputs.report }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          report = os.environ.get("CODEX_REPORT", "")
+          if not report.strip():
+              raise SystemExit("Codex returned an empty report.")
+          if len(report) > 200_000:
+              raise SystemExit("Review output exceeded the 200 KB safety limit.")
+          Path("codex-pr-review.md").write_text(report, encoding="utf-8")
+          PY
+
+      - name: Upload review report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: codex-pr-review-${{ inputs.pull_request_number }}
+          path: codex-pr-review.md
+          if-no-files-found: error
+          retention-days: 14

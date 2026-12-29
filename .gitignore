@@ -29,3 +29,19 @@ Thumbs.db
 # Editor / OS files
 .vscode/
 .idea/
+
+# Node.js / frontend tooling
+node_modules/
+
+# Python tooling
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generic build / test output
+dist/
+target/
+coverage/
